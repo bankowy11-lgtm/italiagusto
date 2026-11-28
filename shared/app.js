@@ -34,6 +34,7 @@
     {s:'matematyka', k:'geom_figury1_best_v1', l:'Figury geometryczne: lekcje 1–3', h:'matematyka/test-figury-1/', mx:20},
     {s:'jezyk-polski', k:'polski_odmiana_rzeczownika_best_v1', l:'Odmiana rzeczownika', h:'jezyk-polski/odmiana-rzeczownika/', mx:10},
     {s:'jezyk-polski', k:'polski_pustynia_puszcza_best_v1', l:'„W pustyni i w puszczy”', h:'jezyk-polski/w-pustyni-i-w-puszczy/', mx:15},
+    {s:'jezyk-polski', k:'polski_tajemniczy_ogrod_best_v1', l:'„Tajemniczy ogród”', h:'jezyk-polski/tajemniczy-ogrod/', mx:15},
     {s:'jezyk-angielski', k:'ang_welcome_best_v1', l:'Welcome Unit', h:'jezyk-angielski/welcome-unit/', mx:29},
     {s:'jezyk-angielski', k:'ang_unit1_best_v1', l:'Unit 1 — One big family', h:'jezyk-angielski/unit-1-one-big-family/', mx:29},
     {s:'jezyk-angielski', k:'ang_unit2_best_v1', l:'Unit 2 — What’s your job?', h:'jezyk-angielski/unit-2-whats-your-job/', mx:29},
