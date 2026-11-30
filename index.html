@@ -381,6 +381,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 24p
 .pm-price-label{font-size:10px;color:var(--muted);white-space:nowrap}
 .pm-price-input{width:64px;background:none;border:none;outline:none;color:var(--gold);font-weight:700;font-size:14px;font-family:'Raleway',sans-serif;text-align:right}
 .pm-price-unit{font-size:10px;color:var(--muted);margin-left:1px}
+.pm-buy{font-size:11px;color:var(--muted);margin-top:6px}
 .pm-actions{display:flex;gap:6px;padding:0 14px 12px;justify-content:flex-end}
 .pm-save-btn{background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:var(--gold);border-radius:5px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
 .pm-save-btn:hover{background:var(--gold);color:#0c0904}
@@ -738,6 +739,7 @@ const PRODUCTS = [
   {id:14,name:"Prosecco DOC Treviso Extra Dry",desc:"Włoskie wino musujące Montasolo z regionu Treviso. Produkowane z winogron Glera. Jasno-słomkowy kolor, delikatne i trwałe bąbelki. Aromat zielonego jabłka, gruszki i kwiatów akacji. Rześkie i orzeźwiające.",category:"polwytrawne",unitPrice:30,cartonPrice:180,img:"https://f4fc59d3f3.cbaul-cdnwnd.com/85d31112df68cf7481718ad35efbb486/200000126-cd6e0cd6e1/montasolo-prosecco-doc-extra-dry-75cl-41784518607086.jpeg?ph=f4fc59d3f3",badge:"Nowość"},
   {id:15,name:"Prosecco DOC Extra Dry – Musti Nobilis",desc:"Eleganckie Prosecco De Castellane wytwarzane metodą Charmata. Jasno-słomkowy kolor z delikatnymi, trwałymi bąbelkami. Nuty jabłka, gruszki, białych kwiatów i cytrusów. Idealne do aperitifu, owoców morza i lekkich deserów.",category:"polwytrawne",unitPrice:30,cartonPrice:180,img:"https://f4fc59d3f3.cbaul-cdnwnd.com/85d31112df68cf7481718ad35efbb486/200000168-29c7b29c7e/prosecco-biale-tlo.png?ph=f4fc59d3f3"},
   {id:16,name:"Valdobbiadene Prosecco Superiore DOCG",desc:"Wyjątkowe Prosecco Valdo Marca Oro z Valdobbiadene, produkowane z winogron Glera. Platynowo żółty kolor, żywe bąbelki. Pełne, lekko słodkie, nuty jabłka, lipy i miodu. Doskonałe na specjalne okazje.",category:"polslodkie",unitPrice:50,cartonPrice:300,img:"https://f4fc59d3f3.cbaul-cdnwnd.com/85d31112df68cf7481718ad35efbb486/200000070-bdc58bdc5b/marca-oro.jpeg?ph=f4fc59d3f3",badge:"Premium"},
+  {id:114,name:"Astoria Valdobbiadene Millesimato Extra Dry 2025 – Cuvée Tenuta Val de Brun",desc:"Prosecco Superiore DOCG z rocznika 2025 od winnicy Astoria, z serii Cuvée Tenuta Val de Brun. Powstaje ze szczepu Glera na wzgórzach Valdobbiadene w Veneto. Słomkowa barwa, drobna i trwała perlage, aromat zielonego jabłka, gruszki i białych kwiatów. W smaku świeże, delikatnie owocowe, z przyjemną nutą słodyczy typową dla Extra Dry. Elegancka, czarna butelka z metalową zawieszką – świetna na prezent i na święta.",category:"polwytrawne",unitPrice:70,cartonPrice:400,img:"img/astoria-valdobbiadene-millesimato-extra-dry-2025.webp",badge:"Premium"},
   // APERITIVO
   {id:17,name:"La Gioiosa Aperitiv Spritz 0.7L",desc:"Elegancki i nowoczesny aperitif La Gioiosa łączący to, co najlepsze z włoskiego Prosecco i owocowych goryczy. Orzeźwiający, cytrusowy smak. Idealny jako aperitif przed posiłkiem.",category:"aperitivo",unitPrice:30,cartonPrice:180,img:"https://f4fc59d3f3.cbaul-cdnwnd.com/85d31112df68cf7481718ad35efbb486/200000092-4c17b4c17d/OIP%20%282%29.jpeg?ph=f4fc59d3f3"},
   {id:18,name:"La Gioiosa Hugo Spritz 0.7L",desc:"Gotowy do spożycia Hugo Spritz na bazie doskonałego białego wina La Gioiosa. Charakterystyczny aromat kwiatów czarnego bzu, nuty mięty i limonki. Podawaj z lodem i plasterkiem limonki.",category:"aperitivo",unitPrice:30,cartonPrice:180,img:"https://f4fc59d3f3.cbaul-cdnwnd.com/85d31112df68cf7481718ad35efbb486/200000084-3134c3134e/3cab72490267ea207e16b994f040f32846ee25e8.jpeg?ph=f4fc59d3f3"},
@@ -1940,6 +1942,9 @@ function getAllProducts() {
       cartonPrice: ov.cartonPrice !== undefined ? ov.cartonPrice : p.cartonPrice,
       name: ov.name !== undefined ? ov.name : p.name,
       badge: ov.badge !== undefined ? ov.badge : p.badge,
+      buyUnit: ov.buyUnit !== undefined ? ov.buyUnit : p.buyUnit,
+      buyCarton: ov.buyCarton !== undefined ? ov.buyCarton : p.buyCarton,
+      buyCur: ov.buyCur !== undefined ? ov.buyCur : p.buyCur,
       hidden: hidden.includes(p.id),
       isCustom: false,
     };
@@ -1959,6 +1964,16 @@ let editingProductId = null;
 // ============================================================
 // PRODUCTS TAB RENDER
 // ============================================================
+// Cena zakupu – widoczna tylko w panelu admina
+function fmtBuy(v, cur) { return Number(v).toFixed(2).replace('.', ',') + ' ' + (cur || 'zł'); }
+function buyPriceLine(p) {
+  if (!p.buyUnit && !p.buyCarton) return '';
+  const parts = [];
+  if (p.buyUnit) parts.push(fmtBuy(p.buyUnit, p.buyCur) + ' szt.');
+  if (p.buyCarton) parts.push(fmtBuy(p.buyCarton, p.buyCur) + ' karton');
+  return `<div class="pm-buy" title="Cena zakupu – widoczna tylko dla Ciebie">🔒 Zakup: ${parts.join(' · ')}</div>`;
+}
+
 function renderProductsTab() {
   const all = getAllProducts();
   const customCount = getCustomProducts().length;
@@ -1998,6 +2013,7 @@ function renderProductsTab() {
               <span class="pm-price-unit">zł</span>
             </div>
           </div>
+          ${buyPriceLine(p)}
         </div>
       </div>
       <div class="pm-actions">
@@ -2052,6 +2068,7 @@ function reRenderPmGrid() {
               <span class="pm-price-unit">zł</span>
             </div>
           </div>
+          ${buyPriceLine(p)}
         </div>
       </div>
       <div class="pm-actions">
@@ -2160,6 +2177,17 @@ function openProductForm(id) {
         <input class="form-input" id="pf-carton" type="text" inputmode="decimal" placeholder="0.00" value="${p?.cartonPrice||''}" oninput="this.value=this.value.replace(',','.')">
       </div>
     </div>
+    <div class="form-group">
+      <label class="form-label">🔒 Cena zakupu (widoczna tylko w panelu)</label>
+      <div class="pf-row" style="grid-template-columns:1fr 1fr 90px">
+        <input class="form-input" id="pf-buy-unit" type="text" inputmode="decimal" placeholder="za sztukę" value="${p?.buyUnit||''}" oninput="this.value=this.value.replace(',','.')">
+        <input class="form-input" id="pf-buy-carton" type="text" inputmode="decimal" placeholder="za karton" value="${p?.buyCarton||''}" oninput="this.value=this.value.replace(',','.')">
+        <select class="form-input" id="pf-buy-cur" style="cursor:pointer">
+          <option value="€" ${p?.buyCur==='€'?'selected':''}>€</option>
+          <option value="zł" ${p?.buyCur&&p.buyCur!=='€'?'selected':''}>zł</option>
+        </select>
+      </div>
+    </div>
     <button class="pf-submit-btn" onclick="submitProductForm()">${p ? '💾 Zapisz zmiany' : '＋ Dodaj produkt'}</button>
   `;
   document.getElementById('pf-overlay').classList.add('open');
@@ -2189,6 +2217,9 @@ function submitProductForm() {
   const unitPrice = parseFloat(String(document.getElementById('pf-unit')?.value||'').replace(',', '.')) || 0;
   const cartonPrice = parseFloat(String(document.getElementById('pf-carton')?.value||'').replace(',', '.')) || 0;
   const badge = document.getElementById('pf-badge')?.value.trim() || undefined;
+  const buyUnit = parseFloat(String(document.getElementById('pf-buy-unit')?.value||'').replace(',', '.')) || 0;
+  const buyCarton = parseFloat(String(document.getElementById('pf-buy-carton')?.value||'').replace(',', '.')) || 0;
+  const buyCur = document.getElementById('pf-buy-cur')?.value || '€';
 
   if (!name || !desc || !img) { showToast('⚠ Wypełnij wymagane pola!'); return; }
 
@@ -2198,13 +2229,13 @@ function submitProductForm() {
     const custIdx = customs.findIndex(p => p.id === editingProductId);
     if (custIdx >= 0) {
       // It's a custom product — edit directly
-      customs[custIdx] = { ...customs[custIdx], name, category: cat, desc, img, unitPrice, cartonPrice, badge };
+      customs[custIdx] = { ...customs[custIdx], name, category: cat, desc, img, unitPrice, cartonPrice, badge, buyUnit, buyCarton, buyCur };
       saveCustomProducts(customs);
     } else {
       // It's a base product — save overrides for non-price fields too
       const overrides = getPriceOverrides();
       if (!overrides[editingProductId]) overrides[editingProductId] = {};
-      overrides[editingProductId] = { ...overrides[editingProductId], name, unitPrice, cartonPrice, badge };
+      overrides[editingProductId] = { ...overrides[editingProductId], name, unitPrice, cartonPrice, badge, buyUnit, buyCarton, buyCur };
       savePriceOverrides(overrides);
       // For category/desc/img changes on base products, save as full override in custom override store
       const fullOverrides = JSON.parse(localStorage.getItem('ig_full_overrides') || '{}');
@@ -2216,7 +2247,7 @@ function submitProductForm() {
     // New product
     const customs = getCustomProducts();
     const newId = Date.now();
-    customs.push({ id: newId, name, category: cat, desc, img, unitPrice, cartonPrice, badge, isCustom: true });
+    customs.push({ id: newId, name, category: cat, desc, img, unitPrice, cartonPrice, badge, buyUnit, buyCarton, buyCur, isCustom: true });
     saveCustomProducts(customs);
     showToast('✓ Produkt dodany!');
   }
