@@ -31,7 +31,7 @@
     {s:'matematyka', k:'rownania_best_v1', l:'Równania', h:'matematyka/rownania/', mx:20, lv:['addsub','muldiv']},
     {s:'matematyka', k:'powtorka_kartkowka_best_v1', l:'Powtórka przed kartkówką', h:'matematyka/powtorka-kartkowka/', mx:15},
     {s:'matematyka', k:'test_dzial1_best_v1', l:'Test z działu I (liczby naturalne)', h:'matematyka/test-dzial-1/', mx:50},
-    {s:'matematyka', k:'geom_figury1_best_v1', l:'Figury geometryczne: lekcje 1–3', h:'matematyka/test-figury-1/', mx:20},
+    {s:'matematyka', k:'geom_figury1_best_v1', l:'Sprawdzian: Figury geometryczne (dział II)', h:'matematyka/test-figury-1/', mx:20},
     {s:'jezyk-polski', k:'polski_odmiana_rzeczownika_best_v1', l:'Odmiana rzeczownika', h:'jezyk-polski/odmiana-rzeczownika/', mx:10},
     {s:'jezyk-polski', k:'polski_pustynia_puszcza_best_v1', l:'„W pustyni i w puszczy”', h:'jezyk-polski/w-pustyni-i-w-puszczy/', mx:15},
     {s:'jezyk-polski', k:'polski_tajemniczy_ogrod_best_v1', l:'„Tajemniczy ogród”', h:'jezyk-polski/tajemniczy-ogrod/', mx:15},
@@ -156,10 +156,23 @@
   }
 
   /* ---------- plan sprawdzianów ---------- */
+  var K_PLANX = 'nauka_plan_removed_v1';
+  /* Sprawdziany wpisane na stałe (widoczne na każdym urządzeniu, z przypomnieniami w aplikacji). */
+  var BUILTIN_EXAMS = [
+    { id:'b-mat-dzial2-20261209', date:'2026-12-09', s:'matematyka', title:'Sprawdzian: Figury geometryczne (dział II)', topics:['geom_figury1_best_v1'], builtin:true }
+  ];
   var plan = {
-    list: function(){ return read(K_PLAN, []).sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); },
+    list: function(){
+      var removed = read(K_PLANX, []), own = read(K_PLAN, []);
+      var ids = {}; own.forEach(function(e){ ids[e.id] = 1; });
+      var all = own.concat(BUILTIN_EXAMS.filter(function(e){ return removed.indexOf(e.id) === -1 && !ids[e.id]; }));
+      return all.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    },
     add: function(ex){ var l = read(K_PLAN, []); ex.id = 'e' + Date.now().toString(36) + Math.floor(Math.random()*1000).toString(36); l.push(ex); write(K_PLAN, l); return ex; },
-    remove: function(id){ write(K_PLAN, read(K_PLAN, []).filter(function(e){ return e.id !== id; })); },
+    remove: function(id){
+      if (BUILTIN_EXAMS.some(function(e){ return e.id === id; })){ var r = read(K_PLANX, []); if (r.indexOf(id) === -1){ r.push(id); write(K_PLANX, r); } return; }
+      write(K_PLAN, read(K_PLAN, []).filter(function(e){ return e.id !== id; }));
+    },
     upcoming: function(){ var t = todayKey(); return plan.list().filter(function(e){ return e.date >= t; }); },
     countdown: function(date){
       var n = daysBetween(todayKey(), date);
@@ -278,6 +291,43 @@
     }catch(e){}
   }
 
+  /* ---------- przypomnienie o sprawdzianie (pasek u góry strony) ---------- */
+  function examBanner(){
+    try{
+      var path = location.pathname, sub = '';
+      Object.keys(SUBJECTS).forEach(function(k){ if (path.indexOf('/' + k + '/') !== -1) sub = k; });
+      var onHub = /\/nauka\/(index\.html)?$/.test(path);
+      if (!sub && !onHub) return;
+      var t = todayKey();
+      var list = plan.upcoming().filter(function(e){ var n = daysBetween(t, e.date); return n <= 7 && (onHub || e.s === sub); });
+      if (!list.length) return;
+      var e = list[0], n = daysBetween(t, e.date);
+      var key = 'nauka_exam_banner_' + e.id + '_' + t;
+      try{ if (sessionStorage.getItem(key)) return; }catch(err){}
+      var sj = SUBJECTS[e.s] ? SUBJECTS[e.s].l.toLowerCase() : '';
+      var when = n === 0 ? 'DZIŚ jest sprawdzian' : n === 1 ? 'JUTRO sprawdzian' : 'Za ' + n + ' ' + plural(n,'dzień','dni','dni') + ' sprawdzian';
+      var d = e.date.split('-'), ds = parseInt(d[2],10) + '.' + d[1] + '.' + d[0];
+      var tail = n === 0 ? 'Powodzenia!' : n === 1 ? 'Dziś ostatnie powtórki, a potem spokojny sen.' : n <= 3 ? 'Czas na powtórki i pełny test.' : 'Zacznij powtórki, pomaga jeden test dziennie.';
+      var cat = e.topics && e.topics[0] ? BYKEY[e.topics[0]] : null;
+      var bg = n <= 1 ? '#c0392b' : n <= 3 ? '#d98a1f' : '#2f6fb5';
+      var el = document.createElement('div');
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:' + bg + ';color:#fff;font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;';
+      var span = document.createElement('span'); span.style.flex = '1 1 240px';
+      span.textContent = '📅 ' + when + (sj ? ' z ' + (sj === 'matematyka' ? 'matematyki' : sj) : '') + ' (' + ds + '): ' + (e.title || '') + '. ' + tail;
+      el.appendChild(span);
+      if (cat){ var a = document.createElement('a'); a.href = BASE + cat.h; a.textContent = 'Ćwicz teraz'; a.style.cssText = 'color:#fff;font-weight:800;text-decoration:underline;'; el.appendChild(a); }
+      var pa = document.createElement('a'); pa.href = BASE + 'plan/'; pa.textContent = 'Plan'; pa.style.cssText = 'color:#fff;text-decoration:underline;'; el.appendChild(pa);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Ukryj przypomnienie na dziś');
+      x.style.cssText = 'background:none;border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px;';
+      x.addEventListener('click', function(){ try{ sessionStorage.setItem(key, '1'); }catch(err){} el.remove(); });
+      el.appendChild(x);
+      var host = document.querySelector('.topbar, .top-nav');
+      if (host && host.parentNode) host.parentNode.insertBefore(el, host.nextSibling); else document.body.insertBefore(el, document.body.firstChild);
+    }catch(err){}
+  }
+  function onReady(fn){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+
   var api = {
     base: BASE, subjects: SUBJECTS, subjectOrder: SUBJECT_ORDER, catalog: CATALOG, byKey: BYKEY,
     attempt: attempt, attempts: attempts, answered: answered, sr: sr, plan: plan,
@@ -288,5 +338,6 @@
     toast: toast, _cfg: CFG, _DAY: DAY
   };
   window.Nauka = api;
+  onReady(examBanner);
   registerSW();
 })();

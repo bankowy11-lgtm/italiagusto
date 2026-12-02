@@ -137,7 +137,7 @@
   var up = N.plan.upcoming()[0];
   if (up){
     var subj = N.subjects[up.s], cd = N.plan.countdown(up.date);
-    h += '<a class="tcard' + (cd === 'dziś' || cd === 'jutro' ? ' alert' : '') + '" href="../plan/"><span class="t-ic">&#128197;</span><span class="t-body"><span class="t-title">Najbliższy sprawdzian: ' + (subj ? subj.l : '') + ' — ' + cd + '</span><span class="t-sub">' + U.esc(up.title || 'Sprawdzian') + ' · tematów: ' + up.topics.length + '. Zobacz, co jeszcze powtórzyć.</span></span><span class="t-go">&rarr;</span></a>';
+    h += '<a class="tcard' + (N.util.daysBetween(N.util.todayKey(), up.date) <= 3 ? ' alert' : '') + '" href="../plan/"><span class="t-ic">&#128197;</span><span class="t-body"><span class="t-title">Najbliższy sprawdzian: ' + (subj ? subj.l : '') + ' — ' + cd + '</span><span class="t-sub">' + U.esc(up.title || 'Sprawdzian') + ' · tematów: ' + up.topics.length + '. Zobacz, co jeszcze powtórzyć.</span></span><span class="t-go">&rarr;</span></a>';
   } else {
     h += '<a class="tcard" href="../plan/"><span class="t-ic">&#128197;</span><span class="t-body"><span class="t-title">Plan sprawdzianów</span><span class="t-sub">Wpisz datę kartkówki lub klasówki, a aplikacja podpowie, co powtórzyć.</span></span><span class="t-go">&rarr;</span></a>';
   }
