@@ -159,6 +159,8 @@
   var K_PLANX = 'nauka_plan_removed_v1';
   /* Sprawdziany wpisane na stałe (widoczne na każdym urządzeniu, z przypomnieniami w aplikacji). */
   var BUILTIN_EXAMS = [
+    { id:'b-bio-oddychanie-20261203', date:'2026-12-03', s:'biologia', title:'Kartkówka: Oddychanie organizmów', topics:['bio_oddychanie_best_v1'], builtin:true },
+    { id:'b-ang-unit2-20261204', date:'2026-12-04', s:'jezyk-angielski', title:'Sprawdzian: Test Unit 2', topics:['ang_unit2_best_v1'], builtin:true },
     { id:'b-mat-dzial2-20261209', date:'2026-12-09', s:'matematyka', title:'Sprawdzian: Figury geometryczne (dział II)', topics:['geom_figury1_best_v1'], builtin:true }
   ];
   var plan = {
