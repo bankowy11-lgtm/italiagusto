@@ -50,7 +50,8 @@
     {s:'historia', k:'hist_rozdzial1_best_v1', l:'Test z rozdziału I (historia)', h:'historia/test-rozdzial-1/', mx:20},
     {s:'historia', k:'hist_rozdzial2_best_v1', l:'Test: Sparta, wojny z Persami i kultura Grecji', h:'historia/test-rozdzial-2/', mx:20},
     {s:'geografia', k:'geo_mapa_i_skala_best_v1', l:'Mapa i skala', h:'geografia/mapa-i-skala/', mx:10},
-    {s:'geografia', k:'geo_rozdzial1_best_v1', l:'Test z rozdziału 1: Mapa Polski', h:'geografia/test-rozdzial-1/', mx:20}
+    {s:'geografia', k:'geo_rozdzial1_best_v1', l:'Test z rozdziału 1: Mapa Polski', h:'geografia/test-rozdzial-1/', mx:20},
+    {s:'geografia', k:'geo_polska_best_v1', l:'Polska na mapie: rzeki, góry, miasta', h:'geografia/polska-na-mapie/', mx:20}
   ];
   var EXTRA_KEYS = ['sg_defender_best_v1','sg_quiz_best_v1','sg_memory_best_v1','sg_math_best_v1'];
   var BYKEY = {}; CATALOG.forEach(function(c){ BYKEY[c.k] = c; });

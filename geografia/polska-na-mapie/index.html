@@ -1,0 +1,519 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polska na mapie: rzeki, góry, miasta — Geografia</title>
+<meta name="theme-color" content="#2b7a94">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geografia: Polska">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiMyYjdhOTQiLz4KPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlYWY3ZmEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkc8L3RleHQ+Cjwvc3ZnPgo=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiMyYjdhOTQiLz4KPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlYWY3ZmEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkc8L3RleHQ+Cjwvc3ZnPgo=">
+<style>
+  :root{
+    --paper:#f3f9fb; --paper-2:#e4f0f4; --grid-line: rgba(43,122,148,0.09);
+    --ink:#1b2a30; --ink-soft:#587079; --card:#ffffff; --card-edge: rgba(27,42,48,0.11);
+    --accent:#2b7a94; --accent-ink:#ffffff; --accent-soft:#d9edf3;
+    --good:#2f9e6e; --good-soft:#e1f5ec; --bad:#c0483f; --bad-soft:#f8e2df;
+    --sans: -apple-system, "Segoe UI", system-ui, Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0f171b; --paper-2:#151f25; --grid-line: rgba(120,190,215,0.09);
+      --ink:#e3eef2; --ink-soft:#93a9b2; --card:#1a262d; --card-edge: rgba(255,255,255,0.08);
+      --accent:#5bb7d3; --accent-ink:#07161c; --accent-soft:#1b3643;
+      --good:#4fc98d; --good-soft:#173226; --bad:#e07a6f; --bad-soft:#3a201c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f171b; --paper-2:#151f25; --grid-line: rgba(120,190,215,0.09);
+    --ink:#e3eef2; --ink-soft:#93a9b2; --card:#1a262d; --card-edge: rgba(255,255,255,0.08);
+    --accent:#5bb7d3; --accent-ink:#07161c; --accent-soft:#1b3643;
+    --good:#4fc98d; --good-soft:#173226; --bad:#e07a6f; --bad-soft:#3a201c;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/32px 32px, var(--paper);
+    color: var(--ink); font-family: var(--sans); min-height:100vh; -webkit-text-size-adjust: 100%;
+  }
+  *:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  h1,h2{ text-wrap:balance; }
+  [hidden]{ display:none !important; }
+
+  .topbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px; padding:10px 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--card-edge); }
+  .topbar a.back{ color:var(--ink-soft); text-decoration:none; font-size:13px; font-weight:600; display:flex; align-items:center; gap:4px; }
+  .app-name{ font-weight:800; font-size:15px; margin-left:8px; }
+
+  .wrap{ max-width:820px; margin:0 auto; padding: 22px 16px 70px; }
+  .hero{ text-align:center; padding: 14px 0 22px; }
+  .hero h1{ font-size:clamp(24px,6vw,30px); margin:0 0 8px; font-weight:800; }
+  .hero p{ color:var(--ink-soft); font-size:14.5px; max-width:56ch; margin:0 auto; line-height:1.55; }
+
+  .card{ background:var(--card); border:1px solid var(--card-edge); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .cta-row{ text-align:center; margin-top:14px; }
+  .btn{ font:inherit; font-weight:700; font-size:14.5px; color:var(--accent-ink); background:var(--accent); border:none; border-radius:10px; padding:13px 24px; cursor:pointer; min-height:46px; box-shadow: 0 4px 0 0 color-mix(in srgb, var(--accent) 65%, black); }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 0 color-mix(in srgb, var(--accent) 65%, black); }
+  .btn.secondary{ background:var(--paper-2); color:var(--ink); box-shadow:none; border:1px solid var(--card-edge); }
+  .btn.secondary:active{ transform:translateY(2px); }
+  .btn.small{ font-size:13px; padding:9px 14px; min-height:40px; }
+  .btn-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+  .intro-label{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 10px; }
+  .tchips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tchip{ font:inherit; font-size:13px; font-weight:700; border-radius:22px; padding:10px 15px; min-height:42px; cursor:pointer; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink-soft); text-align:left; }
+  .tchip.on{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+  .tchip .tp{ font-family:var(--mono); font-size:11px; opacity:.75; margin-left:6px; }
+  .intro-row{ display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:16px; }
+  .intro-row label{ font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .intro-row select{ font:inherit; font-size:14px; padding:8px 10px; border-radius:8px; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink); min-height:40px; }
+  .intro-row input[type=checkbox]{ width:20px; height:20px; accent-color:var(--accent); }
+  .intro-sum{ margin-top:14px; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
+  .intro-sum b{ color:var(--ink); }
+  .feature-list{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); }
+  .footnote{ font-size:12px; color:var(--ink-soft); line-height:1.5; margin:12px 0 0; }
+
+  .toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  .toolbar .sp{ flex:1; }
+  .variant{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
+
+  .sheet-head{ margin-bottom:14px; }
+  .sheet-head h2{ margin:0 0 4px; font-size:22px; }
+  .sheet-head .sub{ font-size:13px; color:var(--ink-soft); }
+  .print-head{ display:none; }
+  .instr{ font-size:13px; color:var(--ink-soft); margin:0 0 12px; }
+  .sec-title{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:20px 0 10px; }
+
+  .q{ background:var(--card); border:1px solid var(--card-edge); border-radius:14px; padding:16px 18px 18px; margin-bottom:12px; }
+  .q-head{ display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .q-num{ flex-shrink:0; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:-2px; }
+  .q-text{ flex:1; font-weight:700; font-size:15px; line-height:1.45; }
+  .q-tag{ font-family:var(--mono); font-size:10px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:3px 8px; border-radius:6px; white-space:nowrap; flex-shrink:0; max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+  .fig{ margin:8px 0 10px 42px; padding:6px; background:var(--card); border:1px solid var(--card-edge); border-radius:10px; color:var(--ink); text-align:center; overflow-x:auto; }
+  .fig svg{ max-width:100%; height:auto; }
+  .opts{ display:grid; gap:8px; margin-left:42px; }
+  .opt{ display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:14px; line-height:1.4; color:var(--ink); background:var(--paper-2); border:2px solid var(--card-edge); border-radius:10px; padding:11px 13px; min-height:46px; cursor:pointer; }
+  .opt .ol{ font-family:var(--mono); font-weight:800; color:var(--ink-soft); flex-shrink:0; width:18px; }
+  .opt[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent); }
+  .opt[aria-pressed="true"] .ol{ color:var(--accent); }
+  .q.checked .opt{ pointer-events:none; }
+  .opt.correct{ background:var(--good-soft) !important; border-color:var(--good) !important; color:var(--good); }
+  .opt.correct .ol{ color:var(--good) !important; }
+  .opt.wrong{ background:var(--bad-soft) !important; border-color:var(--bad) !important; color:var(--bad); }
+  .opt.wrong .ol{ color:var(--bad) !important; }
+  .q-res{ margin:10px 0 0 42px; font-size:13px; line-height:1.5; color:var(--ink-soft); }
+  .q-res b.good{ color:var(--good); } .q-res b.bad{ color:var(--bad); }
+
+  textarea.oa{ display:block; width:calc(100% - 42px); margin-left:42px; font:inherit; font-size:14.5px; line-height:1.5; padding:11px 13px; min-height:90px; border-radius:10px; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink); resize:vertical; }
+  textarea.oa:focus{ border-color:var(--accent); outline:none; }
+  .model-btn{ margin:10px 0 0 42px; }
+  .model{ margin:10px 0 0 42px; padding:12px 14px; border-radius:10px; background:var(--good-soft); color:var(--ink); font-size:13.5px; line-height:1.55; border-left:4px solid var(--good); }
+  .model b{ color:var(--good); }
+  .print-only{ display:none; }
+
+  .summary{ text-align:center; }
+  .summary .sc{ font-family:var(--mono); font-weight:800; font-size:44px; color:var(--accent); margin:4px 0 2px; }
+  .summary .sub{ color:var(--ink-soft); font-size:13.5px; margin-bottom:10px; }
+  .summary .msg{ font-weight:700; font-size:16px; margin-bottom:14px; }
+  .breakdown{ display:flex; flex-direction:column; gap:8px; margin:16px 0; text-align:left; }
+  .breakdown-row{ display:flex; align-items:center; gap:10px; }
+  .breakdown-row .bl{ font-size:12.5px; font-weight:600; width:190px; flex-shrink:0; }
+  .breakdown-row .bt{ flex:1; height:8px; background:var(--paper-2); border-radius:5px; overflow:hidden; }
+  .breakdown-row .bf{ display:block; height:100%; background:var(--accent); border-radius:5px; }
+  .breakdown-row .bv{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); width:44px; text-align:right; flex-shrink:0; }
+  .weak{ font-size:13px; color:var(--ink-soft); margin-bottom:14px; line-height:1.5; }
+
+  .key-sheet{ display:none; }
+  @media screen{ .key-sheet.show{ display:block; } }
+  .key-sheet h2{ margin:0 0 10px; font-size:19px; }
+  .key-row{ padding:7px 0; border-top:1px solid var(--card-edge); font-size:13.5px; line-height:1.55; }
+  .key-row .kn{ display:inline-block; font-family:var(--mono); font-weight:800; color:var(--accent); min-width:28px; }
+  .key-row .ka{ font-family:var(--mono); font-weight:800; margin-right:8px; }
+  .key-row .kx{ display:block; margin-left:28px; font-size:12px; color:var(--ink-soft); }
+
+  /* ================= PRINT ================= */
+  @media print{
+    @page{ size:A4; margin:11mm 14mm; }
+    html,body{ background:#fff !important; color:#000 !important; min-height:0; }
+    body{ font-family: "Segoe UI", Arial, sans-serif; font-size:10.5pt; }
+    .topbar,.toolbar,.screen-only,.intro,.summary,.btn,.q-tag,.q-res,.model-btn,.sheet-head,.model,textarea.oa{ display:none !important; }
+    .print-only{ display:block; }
+    .wrap{ max-width:none; padding:0; }
+    .print-head{ display:block; margin-bottom:4mm; }
+    .print-head h1{ font-size:15pt; margin:0 0 3mm; }
+    .print-head .ph-row{ display:flex; gap:8mm; font-size:10.5pt; margin-bottom:2mm; }
+    .print-head .ph-row span.fill{ flex:1; border-bottom:1px solid #000; height:6mm; }
+    .print-head .ph-meta{ font-size:8.5pt; color:#444; }
+    .instr{ color:#000; font-size:9.5pt; }
+    .sec-title{ color:#000; font-size:8.5pt; margin:4mm 0 2mm; border-bottom:0.5pt solid #000; padding-bottom:1mm; }
+    .q{ background:none !important; border:none !important; border-radius:0; padding:0 0 2.5mm; margin:0 0 1.5mm; break-inside:avoid; page-break-inside:avoid; }
+    .q-head{ margin-bottom:1.5mm; gap:3mm; }
+    .q-num{ background:none !important; color:#000 !important; border:1.5px solid #000; width:7mm; height:7mm; font-size:10pt; margin-top:0; }
+    .q-text{ font-size:10.5pt; }
+    .opts{ margin-left:10mm; gap:1mm; }
+    .fig{ margin:1mm 0 1.5mm 10mm; padding:0; border:0; background:none; color:#000; break-inside:avoid; }
+    .fig svg{ width:100mm; max-width:100%; }
+    .opt{ background:none !important; border:none !important; border-radius:0; padding:0; min-height:0; color:#000 !important; font-size:10.5pt; }
+    .opt .ol{ color:#000 !important; font-size:10.5pt; }
+    .opt[aria-pressed="true"]{ background:none !important; }
+    .lines{ display:block; margin:2mm 0 0 10mm; }
+    .lines i{ display:block; height:7.5mm; border-bottom:0.6pt solid #666; }
+    .key-sheet{ display:none !important; }
+    body[data-print="key"] .test-sheet{ display:none !important; }
+    body[data-print="key"] .key-sheet{ display:block !important; }
+    .key-row{ border-top:0.5pt solid #999; font-size:10pt; break-inside:avoid; }
+    .key-row .kx{ color:#333; }
+    .key-sheet h2{ font-size:14pt; }
+  }
+</style>
+
+<div class="topbar">
+  <a class="back" href="../">&#8592; Geografia</a>
+  <div class="app-name">Polska na mapie — test</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <div class="intro" id="viewIntro">
+    <div class="hero">
+      <h1>Polska na mapie: rzeki, góry, miasta i województwa</h1>
+      <p>Wiadomości o Polsce: położenie i sąsiedzi, rzeki i jeziora, góry i krainy, duże miasta, stolice województw. Część pytań ma mapę Polski z ponumerowanymi obiektami. Każdy wariant jest losowany na nowo. Rozwiązujesz na ekranie albo drukujesz.</p>
+    </div>
+    <div class="card">
+      <p class="intro-label">Z których tematów ma być test?</p>
+      <div class="tchips" id="tchips"></div>
+      <div class="intro-row">
+        <label>Pytań zamkniętych:
+          <select id="selN"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select>
+        </label>
+        <label><input type="checkbox" id="chkOpen" checked> Dołącz zadania otwarte</label>
+      </div>
+      <div class="intro-sum" id="introSum"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn small secondary" id="btnAll">Zaznacz wszystkie tematy</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="intro-label">Jak to działa</p>
+      <ul class="feature-list">
+        <li><b>Na tablecie:</b> klikasz odpowiedzi, a na końcu „Sprawdź test”. Za każde pytanie zamknięte 1 punkt.</li>
+        <li><b>Zadania otwarte</b> (wymień, opisz) wpisujesz własnymi słowami, a potem porównujesz z wzorcową odpowiedzią i oceniasz sam.</li>
+        <li><b>Wydruk (opcja):</b> „Drukuj test” przygotowuje kartkę A4, „Drukuj klucz” — osobną kartkę z odpowiedziami dla rodzica.</li>
+      </ul>
+      <p class="footnote">Pytania opracowano na podstawie wiedzy o Polsce z podstawy programowej (klasa 5). Mapa jest moim uproszczonym schematem, nie mapą z podręcznika. Kontury i granice są przybliżone.</p>
+    </div>
+    <div class="cta-row"><button class="btn" id="btnStart">START TESTU</button></div>
+    <p class="intro-sum" id="bestHint" style="text-align:center; margin-top:16px;"></p>
+  </div>
+
+  <!-- ============ SHEET ============ -->
+  <div id="viewSheet" hidden>
+    <div class="toolbar">
+      <button class="btn small secondary" id="btnTopics">&#8592; Tematy</button>
+      <span class="variant" id="variantLabel"></span>
+      <span class="sp"></span>
+      <button class="btn small secondary" id="btnPrintTest">Drukuj test</button>
+      <button class="btn small secondary" id="btnPrintKey">Drukuj klucz</button>
+      <button class="btn small secondary" id="btnToggleKey">Pokaż klucz</button>
+      <button class="btn small secondary" id="btnNew">Nowy wariant</button>
+    </div>
+
+    <div class="test-sheet" id="testSheet">
+      <div class="print-head">
+        <h1>Geografia, klasa 5 — Polska na mapie</h1>
+        <div class="ph-row"><span>Imię i nazwisko:</span><span class="fill"></span><span>Data:</span><span class="fill" style="max-width:35mm"></span><span>Wynik:</span><span class="fill" style="max-width:25mm"></span><span id="phMax"></span></div>
+        <div class="ph-meta" id="phMeta"></div>
+      </div>
+      <div class="sheet-head">
+        <h2>Test</h2>
+        <div class="sub" id="sheetSub"></div>
+      </div>
+      <p class="instr">W każdym pytaniu zaznacz jedną poprawną odpowiedź.</p>
+      <div id="closedQs"></div>
+      <div id="openWrap" hidden>
+        <div class="sec-title">Zadania otwarte — odpowiedz własnymi słowami</div>
+        <div id="openQs"></div>
+      </div>
+      <div class="cta-row screen-only" id="checkRow"><button class="btn" id="btnCheck">Sprawdź test</button></div>
+      <div class="card summary" id="summary" hidden></div>
+    </div>
+
+    <div class="key-sheet card" id="keySheet"></div>
+  </div>
+</div>
+
+<link rel="manifest" href="../../shared/manifest.webmanifest">
+<script src="../../shared/app.js" data-subj="geografia" data-key="geo_polska_best_v1" data-label="Polska na mapie: rzeki, góry, miasta"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function loadJSON(k,f){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  var rng = Math.random;
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  var LESSONS = [
+    {k:'s1', l:'Położenie, granice i morze', pg:'—'},
+    {k:'s2', l:'Rzeki i jeziora', pg:'—'},
+    {k:'s3', l:'Góry, niziny, wyżyny i pojezierza', pg:'—'},
+    {k:'s4', l:'Miasta i województwa', pg:'—'}
+  ];
+  var LABEL = {}; LESSONS.forEach(function(x){ LABEL[x.k] = x.l; });
+  var LETTERS = ['A','B','C','D'];
+
+  var FIGS = {"mc1":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski A z ponumerowanymi miastami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">A</text><circle cx=\"311.9\" cy=\"211.2\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"324.9\" cy=\"200.2\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"324.9\" y=\"205.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><circle cx=\"272.5\" cy=\"341.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"285.5\" cy=\"330.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"285.5\" y=\"335.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><circle cx=\"225\" cy=\"84\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"238\" cy=\"73\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"238\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><circle cx=\"165.7\" cy=\"278.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"178.7\" cy=\"267.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"178.7\" y=\"272.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><circle cx=\"161.6\" cy=\"200.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"174.6\" cy=\"189.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"174.6\" y=\"194.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><circle cx=\"73.9\" cy=\"139.2\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"86.9\" cy=\"128.2\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"86.9\" y=\"133.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text></svg>","mc2":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski B z ponumerowanymi miastami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">B</text><circle cx=\"254.8\" cy=\"239.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"267.8\" cy=\"228.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"267.8\" y=\"233.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><circle cx=\"369.4\" cy=\"270\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"382.4\" cy=\"259\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"382.4\" y=\"264\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><circle cx=\"238.6\" cy=\"329.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"251.6\" cy=\"318.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"251.6\" y=\"323.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><circle cx=\"391.1\" cy=\"157.2\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"404.1\" cy=\"146.2\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"404.1\" y=\"151.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><circle cx=\"292.4\" cy=\"118.2\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"305.4\" cy=\"107.2\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"305.4\" y=\"112.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><circle cx=\"348.4\" cy=\"342.6\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"361.4\" cy=\"331.6\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"361.4\" y=\"336.6\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text></svg>","mc3":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski C z ponumerowanymi miastami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">C</text><circle cx=\"223.1\" cy=\"164.4\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"236.1\" cy=\"153.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"236.1\" y=\"158.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><circle cx=\"297.9\" cy=\"292.8\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"310.9\" cy=\"281.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"310.9\" y=\"286.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><circle cx=\"198.5\" cy=\"304.8\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"211.5\" cy=\"293.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"211.5\" y=\"298.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><circle cx=\"109.3\" cy=\"228.6\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"122.3\" cy=\"217.6\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"122.3\" y=\"222.6\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><circle cx=\"201\" cy=\"157.8\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"214\" cy=\"146.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"214\" y=\"151.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><circle cx=\"220.6\" cy=\"73.8\" r=\"4.5\" fill=\"currentColor\"/><circle cx=\"233.6\" cy=\"62.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"233.6\" y=\"67.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text></svg>","mr":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski D z ponumerowanymi rzekami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">D</text><polyline points=\"237.9,369 234.2,354 245.3,343.2 272.5,342 293.1,333 318.9,327 339.2,304.2 342.9,250.8 318.9,226.2 312.7,211.2 285.8,201 263.7,192 240.5,186 223.1,165 228.7,136.2 230.5,99.6 236,84\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"356.9\" cy=\"246.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"356.9\" y=\"251.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><polyline points=\"212.1,348 208.4,339 208.4,324 198.5,304.8 180.8,293.4 165.3,278.4 142.1,261 130.3,245.4 116.3,237 94.2,222 77.6,189.6 71.7,150 73.9,139.2 72.1,117\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"114.30000000000001\" cy=\"239.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"114.30000000000001\" y=\"244.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><polyline points=\"242.3,297 227.9,249 210.6,211.8 161.6,201 99,181.2 77.6,189.6\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"161.6\" cy=\"186\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"161.6\" y=\"191\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><polyline points=\"414.7,276 405.5,252 408.1,220.8 372.3,201 344,183 328.1,189 313.4,198\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"386.3\" cy=\"207\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"386.3\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><polyline points=\"376,153 351,154.2 332.6,160.2 315.2,183 313.4,198\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"342.6\" cy=\"146.2\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"342.6\" y=\"151.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><polyline points=\"355.8,371.4 376.8,358.2 373.5,343.8 363.9,329.4 350.2,310.2 342.9,301.8\" fill=\"none\" stroke=\"#2f8fd4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"379.9\" cy=\"329.4\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"379.9\" y=\"334.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text></svg>","mg":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski E z ponumerowanymi górami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">E</text><polygon points=\"274.7,381 264.7,397 284.7,397\" fill=\"#8a6a4a\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"276.7\" cy=\"416\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"276.7\" y=\"421\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><polygon points=\"123.7,294 113.7,310 133.7,310\" fill=\"#8a6a4a\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"125.7\" cy=\"329\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"125.7\" y=\"334\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><polygon points=\"245.3,358.8 235.3,374.8 255.3,374.8\" fill=\"#8a6a4a\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"247.3\" cy=\"393.8\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"247.3\" y=\"398.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><polygon points=\"366.8,384 356.8,400 376.8,400\" fill=\"#8a6a4a\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"368.8\" cy=\"419\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"368.8\" y=\"424\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><polygon points=\"304.2,285 294.2,301 314.2,301\" fill=\"#8a6a4a\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"306.2\" cy=\"320\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"306.2\" y=\"325\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text></svg>","kr":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski F z ponumerowanymi krainami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">F</text><ellipse cx=\"330\" cy=\"117\" rx=\"34\" ry=\"20\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"330\" cy=\"117\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><ellipse cx=\"145.8\" cy=\"117\" rx=\"40\" ry=\"16\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"145.8\" cy=\"117\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"145.8\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><ellipse cx=\"311.6\" cy=\"207\" rx=\"34\" ry=\"20\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"311.6\" cy=\"207\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"311.6\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><ellipse cx=\"182.6\" cy=\"207\" rx=\"30\" ry=\"18\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"182.6\" cy=\"207\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"182.6\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><ellipse cx=\"260\" cy=\"315\" rx=\"26\" ry=\"18\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"260\" cy=\"315\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"260\" y=\"320\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><ellipse cx=\"366.8\" cy=\"285\" rx=\"28\" ry=\"16\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"366.8\" cy=\"285\" r=\"11\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"366.8\" y=\"290\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text></svg>","ms":"<svg viewBox=\"0 0 480 430\" width=\"480\" role=\"img\" aria-label=\"Mapa Polski G z ponumerowanymi sąsiadami\" font-family=\"system-ui,Segoe UI,Roboto,sans-serif\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"422\" rx=\"10\" fill=\"var(--paper-2)\" stroke=\"var(--card-edge)\"/><polygon points=\"62.9,109.2 81.3,103.2 111.5,94.2 142.1,79.2 158.7,70.2 184.5,59.4 213.6,55.2 217.6,58.2 230.5,67.8 221.3,75 226.8,82.8 254.5,82.2 269.2,79.2 359.5,87.6 377.1,83.4 391.9,85.2 403.3,108 408.1,129 419.5,171 427.6,183 411,207 407.3,222 405.5,255 425.8,294 407.3,321 385.2,345 374.2,369 380.8,402 368.7,400.2 341,381 322.6,381 307.9,384 289.5,381 278.4,394.2 265.5,393 254.5,381 237.9,372 223.1,361.8 213.9,348 208.4,342 190,333 178.2,326.4 160.5,321 152,336 136.2,319.2 117.8,300.6 103.4,295.8 90.5,276 88.7,255 80.6,228 74.3,204 77.6,190.2 61.1,174 57.4,159 59.2,141 61.1,123\" fill=\"var(--accent-soft)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"12\" width=\"26\" height=\"22\" rx=\"6\" fill=\"var(--accent)\"/><text x=\"25\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">G</text><circle cx=\"29.7\" cy=\"201\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"29.7\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">1</text><circle cx=\"134.7\" cy=\"354\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"134.7\" y=\"359\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">2</text><circle cx=\"304.2\" cy=\"414\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"304.2\" y=\"419\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">3</text><circle cx=\"431.3\" cy=\"336\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"431.3\" y=\"341\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">4</text><circle cx=\"435\" cy=\"165\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"435\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">5</text><circle cx=\"407.3\" cy=\"63\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"407.3\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">6</text><circle cx=\"318.9\" cy=\"57\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"318.9\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">7</text><circle cx=\"142.1\" cy=\"45\" r=\"12\" fill=\"var(--accent)\" stroke=\"var(--card)\" stroke-width=\"1.5\"/><text x=\"142.1\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent-ink)\">8</text></svg>"};
+  var POOL = [{"t":"s1","f":"","q":"Jak nazywa się stolica Polski?","o":["Warszawa","Kraków","Gdańsk","Poznań"],"c":0,"e":"Stolicą Polski jest Warszawa, położona nad Wisłą."},{"t":"s1","f":"","q":"Nad jakim morzem leży Polska?","o":["Nad Morzem Bałtyckim","Nad Morzem Północnym","Nad Morzem Czarnym","Nad Morzem Śródziemnym"],"c":0,"e":"Polska leży nad Morzem Bałtyckim (na północy kraju)."},{"t":"s1","f":"","q":"W jakiej części Europy leży Polska?","o":["W Europie Środkowej","W Europie Zachodniej","W Europie Południowej","W Europie Północnej"],"c":0,"e":"Polska leży w Europie Środkowej."},{"t":"s1","f":"","q":"Ile państw graniczy z Polską (licząc Rosję)?","o":["Siedem","Pięć","Trzy","Dziewięć"],"c":0,"e":"Polska ma siedmiu sąsiadów: Niemcy, Czechy, Słowację, Ukrainę, Białoruś, Litwę i Rosję."},{"t":"s1","f":"","q":"Które państwo graniczy z Polską na zachodzie?","o":["Niemcy","Czechy","Litwa","Ukraina"],"c":0,"e":"Na zachodzie Polska graniczy z Niemcami."},{"t":"s1","f":"","q":"Które dwa państwa graniczą z Polską na południu?","o":["Czechy i Słowacja","Niemcy i Czechy","Ukraina i Słowacja","Litwa i Białoruś"],"c":0,"e":"Na południu sąsiadują z Polską Czechy i Słowacja."},{"t":"s1","f":"","q":"Które dwa państwa graniczą z Polską na wschodzie?","o":["Ukraina i Białoruś","Litwa i Niemcy","Słowacja i Ukraina","Czechy i Białoruś"],"c":0,"e":"Na wschodzie są Ukraina i Białoruś."},{"t":"s1","f":"","q":"Które państwa graniczą z Polską na północnym wschodzie?","o":["Litwa i Rosja (obwód królewiecki)","Białoruś i Ukraina","Niemcy i Czechy","Słowacja i Litwa"],"c":0,"e":"Na północnym wschodzie Polska graniczy z Litwą i z rosyjskim obwodem królewieckim."},{"t":"s1","f":"","q":"Które z państw NIE graniczy z Polską?","o":["Austria","Niemcy","Słowacja","Litwa"],"c":0,"e":"Austria nie graniczy z Polską. Między nimi leżą Czechy i Słowacja."},{"t":"s1","f":"","q":"Które z wymienionych państw nie ma wspólnej granicy z Polską?","o":["Węgry","Czechy","Ukraina","Białoruś"],"c":0,"e":"Węgry nie mają wspólnej granicy z Polską."},{"t":"s1","f":"","q":"Które z państw bałtyckich nie ma wspólnej granicy z Polską?","o":["Łotwa","Litwa","Niemcy","Słowacja"],"c":0,"e":"Łotwa nie graniczy z Polską. Sąsiaduje z Litwą, ale nie z Polską."},{"t":"s1","f":"","q":"Jaką powierzchnię ma Polska (w przybliżeniu)?","o":["Około 312 tys. km²","Około 31 tys. km²","Około 3 mln km²","Około 120 tys. km²"],"c":0,"e":"Polska ma około 312 tys. km² powierzchni."},{"t":"s1","f":"","q":"Ilu mieszkańców ma Polska (w przybliżeniu)?","o":["Około 38 milionów","Około 3,8 miliona","Około 380 milionów","Około 80 milionów"],"c":0,"e":"W Polsce mieszka około 38 milionów ludzi."},{"t":"s1","f":"","q":"Który ze wskazanych portów morskich leży w Polsce?","o":["Gdańsk","Hamburg","Ryga","Kłajpeda"],"c":0,"e":"Gdańsk to największy polski port. Inne to Gdynia, Szczecin i Świnoujście."},{"t":"s1","f":"","q":"Który z wymienionych elementów jest charakterystyczny dla polskiego wybrzeża?","o":["Mierzeja Helska (Półwysep Helski)","Fiord","Delta Dunaju","Wulkan"],"c":0,"e":"Półwysep Helski to piaszczysta mierzeja w Zatoce Gdańskiej."},{"t":"s1","f":"","q":"W którym parku narodowym na wybrzeżu można zobaczyć ruchome wydmy?","o":["W Słowińskim Parku Narodowym","W Tatrzańskim Parku Narodowym","W Białowieskim Parku Narodowym","W Ojcowskim Parku Narodowym"],"c":0,"e":"Ruchome wydmy znajdują się w Słowińskim Parku Narodowym (okolice Łeby)."},{"t":"s1","f":"","q":"Które z miast jest polskim portem na Morzu Bałtyckim?","o":["Szczecin","Kraków","Lublin","Kielce"],"c":0,"e":"Szczecin leży nad Odrą i ma port morski, a razem ze Świnoujściem tworzy ważny zespół portowy."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 1?","o":["Niemcy","Czechy","Słowacja","Litwa"],"c":0,"e":"Liczba 1 leży na zachód od Polski: to Niemcy."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 2?","o":["Czechy","Słowacja","Niemcy","Ukraina"],"c":0,"e":"Liczba 2 leży na południowy zachód: to Czechy."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 3?","o":["Słowacja","Czechy","Ukraina","Białoruś"],"c":0,"e":"Liczba 3 leży na południe od Polski: to Słowacja."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 4?","o":["Ukraina","Białoruś","Litwa","Czechy"],"c":0,"e":"Liczba 4 leży na południowym wschodzie: to Ukraina."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 5?","o":["Białoruś","Ukraina","Litwa","Rosja"],"c":0,"e":"Liczba 5 leży na wschód od Polski: to Białoruś."},{"t":"s1","f":"ms","q":"Które państwo oznaczono na mapie G liczbą 6?","o":["Litwa","Białoruś","Rosja","Łotwa"],"c":0,"e":"Liczba 6 leży na północnym wschodzie: to Litwa."},{"t":"s1","f":"ms","q":"Co oznaczono na mapie G liczbą 7?","o":["Rosję (obwód królewiecki)","Litwę","Szwecję","Niemcy"],"c":0,"e":"Liczba 7 wskazuje obwód królewiecki należący do Rosji."},{"t":"s1","f":"ms","q":"Co oznaczono na mapie G liczbą 8?","o":["Morze Bałtyckie","Morze Północne","Morze Czarne","Zatokę Gdańską"],"c":0,"e":"Liczba 8 leży na północ od Polski: to Morze Bałtyckie."},{"t":"s2","f":"","q":"Która rzeka jest najdłuższa w Polsce?","o":["Wisła","Odra","Warta","Bug"],"c":0,"e":"Wisła ma około 1047 km długości."},{"t":"s2","f":"","q":"Która rzeka jest drugą pod względem długości w Polsce?","o":["Odra","Wisła","Warta","San"],"c":0,"e":"Odra jest drugą pod względem długości polską rzeką."},{"t":"s2","f":"","q":"Do jakiego morza uchodzi Wisła?","o":["Do Morza Bałtyckiego","Do Morza Północnego","Do Morza Czarnego","Do Adriatyku"],"c":0,"e":"Wisła kończy bieg w Zatoce Gdańskiej, czyli w Morzu Bałtyckim."},{"t":"s2","f":"","q":"Do jakiego morza uchodzi Odra (przez Zalew Szczeciński)?","o":["Do Morza Bałtyckiego","Do Morza Północnego","Do Morza Czarnego","Do Morza Śródziemnego"],"c":0,"e":"Odra uchodzi do Bałtyku przez Zalew Szczeciński."},{"t":"s2","f":"","q":"Przez które miasto płynie Wisła?","o":["Warszawa","Poznań","Wrocław","Szczecin"],"c":0,"e":"Wisła przepływa przez Kraków, Warszawę, Toruń, a uchodzi koło Gdańska."},{"t":"s2","f":"","q":"Który ciąg miast leży nad Wisłą?","o":["Kraków, Warszawa, Toruń","Wrocław, Opole, Szczecin","Poznań, Gorzów, Kostrzyn","Lublin, Zamość, Przemyśl"],"c":0,"e":"Kraków, Warszawa i Toruń leżą nad Wisłą."},{"t":"s2","f":"","q":"Który ciąg miast leży nad Odrą?","o":["Opole, Wrocław, Szczecin","Kraków, Warszawa, Toruń","Poznań, Łódź, Lublin","Kielce, Rzeszów, Katowice"],"c":0,"e":"Opole, Wrocław i Szczecin leżą nad Odrą."},{"t":"s2","f":"","q":"Nad którą rzeką leży Poznań?","o":["Nad Wartą","Nad Wisłą","Nad Odrą","Nad Bugiem"],"c":0,"e":"Poznań leży nad Wartą, dopływem Odry."},{"t":"s2","f":"","q":"Która rzeka jest dopływem Odry?","o":["Warta","Bug","San","Dunajec"],"c":0,"e":"Warta wpada do Odry koło Kostrzyna."},{"t":"s2","f":"","q":"Która rzeka jest dopływem Wisły?","o":["San","Warta","Nysa Łużycka","Noteć"],"c":0,"e":"San wpada do Wisły koło Sandomierza."},{"t":"s2","f":"","q":"Która rzeka przepływająca przez Pieniny jest dopływem Wisły?","o":["Dunajec","Warta","Prosna","Noteć"],"c":0,"e":"Dunajec wpada do Wisły i przepływa przez Pieniny."},{"t":"s2","f":"","q":"Która rzeka płynie przez Przemyśl?","o":["San","Warta","Narew","Pilica"],"c":0,"e":"Przemyśl leży nad Sanem."},{"t":"s2","f":"","q":"Która rzeka na pewnym odcinku wyznacza granicę z Białorusią?","o":["Bug","Wisła","Warta","Odra"],"c":0,"e":"Bug płynie wzdłuż granicy polsko-białoruskiej, a potem uchodzi do Narwi."},{"t":"s2","f":"","q":"Które rzeki wyznaczają granicę między Polską a Niemcami?","o":["Odra i Nysa Łużycka","Wisła i Warta","Bug i Narew","San i Dunajec"],"c":0,"e":"Granicę zachodnią w dużej części wyznaczają Odra i Nysa Łużycka."},{"t":"s2","f":"","q":"W którym regionie Polski leży źródło Wisły?","o":["W Beskidzie Śląskim (na południu)","W Tatrach","W Sudetach","Na Pojezierzu Mazurskim"],"c":0,"e":"Wisła wypływa z Beskidu Śląskiego (okolice Baraniej Góry)."},{"t":"s2","f":"","q":"W którym kraju leży źródło Odry?","o":["W Czechach","W Polsce","W Niemczech","Na Słowacji"],"c":0,"e":"Odra wypływa w Górach Odrzańskich w Czechach."},{"t":"s2","f":"","q":"Dokąd płynie większość polskich rzek?","o":["Do Morza Bałtyckiego","Do Morza Czarnego","Do Morza Północnego","Do Adriatyku"],"c":0,"e":"Wisła i Odra zbierają wody większości rzek i uchodzą do Bałtyku."},{"t":"s2","f":"","q":"Które jezioro jest największe w Polsce (powierzchnia)?","o":["Śniardwy","Hańcza","Morskie Oko","Gopło"],"c":0,"e":"Największe polskie jezioro to Śniardwy na Mazurach."},{"t":"s2","f":"","q":"Które jezioro jest najgłębsze w Polsce?","o":["Hańcza","Śniardwy","Mamry","Gopło"],"c":0,"e":"Najgłębsze jezioro to Hańcza na Pojezierzu Suwalskim (ponad 100 m głębokości)."},{"t":"s2","f":"","q":"Jak nazywamy krainę wielu jezior na północnym wschodzie Polski?","o":["Mazury (Pojezierze Mazurskie)","Podhale","Śląsk","Bieszczady"],"c":0,"e":"Na Mazurach jest ponad kilka tysięcy jezior."},{"t":"s2","f":"","q":"W których górach leży Morskie Oko?","o":["W Tatrach","W Sudetach","W Bieszczadach","W Górach Świętokrzyskich"],"c":0,"e":"Morskie Oko to jezioro w Tatrach."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 1?","o":["Wisłę","Odrę","Wartę","San"],"c":0,"e":"Liczba 1 to najdłuższa rzeka Polski płynąca z południa na północ przez Warszawę: Wisła."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 2?","o":["Odrę","Wisłę","Wartę","Bug"],"c":0,"e":"Liczba 2 płynie na zachodzie kraju: to Odra."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 3?","o":["Wartę","Odrę","Wisłę","Narew"],"c":0,"e":"Liczba 3 to dopływ Odry płynący przez Poznań: Warta."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 4?","o":["Bug","Narew","San","Wartę"],"c":0,"e":"Liczba 4 płynie na wschodzie wzdłuż granicy: Bug."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 5?","o":["Narew","Bug","Wartę","San"],"c":0,"e":"Liczba 5 to rzeka północno-wschodniej Polski: Narew."},{"t":"s2","f":"mr","q":"Którą rzekę oznaczono na mapie D liczbą 6?","o":["San","Warta","Odrę","Bug"],"c":0,"e":"Liczba 6 leży na południowym wschodzie: to San."},{"t":"s3","f":"","q":"Które góry są najwyższe w Polsce?","o":["Tatry","Sudety","Bieszczady","Góry Świętokrzyskie"],"c":0,"e":"Tatry są najwyższymi górami w Polsce."},{"t":"s3","f":"","q":"Jak nazywa się najwyższy szczyt Polski?","o":["Rysy","Śnieżka","Babia Góra","Tarnica"],"c":0,"e":"Najwyższy polski szczyt to Rysy (2499 m n.p.m.)."},{"t":"s3","f":"","q":"Jak nazywa się najwyższy szczyt Sudetów (Karkonoszy)?","o":["Śnieżka","Rysy","Babia Góra","Łysica"],"c":0,"e":"Śnieżka (1603 m n.p.m.) to najwyższy szczyt Sudetów."},{"t":"s3","f":"","q":"Jak nazywa się najwyższy szczyt Beskidów w Polsce?","o":["Babia Góra","Rysy","Śnieżka","Tarnica"],"c":0,"e":"Babia Góra (1725 m n.p.m.) to najwyższy szczyt polskich Beskidów."},{"t":"s3","f":"","q":"Jak nazywa się najwyższy szczyt polskich Bieszczadów?","o":["Tarnica","Rysy","Śnieżka","Babia Góra"],"c":0,"e":"Tarnica (1346 m n.p.m.) to najwyższy szczyt polskich Bieszczadów."},{"t":"s3","f":"","q":"Które góry w Polsce są najstarsze?","o":["Góry Świętokrzyskie","Tatry","Bieszczady","Beskidy"],"c":0,"e":"Góry Świętokrzyskie powstały jako jedne z pierwszych, ale są dziś niskie."},{"t":"s3","f":"","q":"W której części Polski leżą góry?","o":["Na południu","Na północy","Na zachodzie","Na wschodzie"],"c":0,"e":"Wszystkie główne pasma gór leżą w południowej Polsce."},{"t":"s3","f":"","q":"Do jakiego łańcucha górskiego należą Tatry, Beskidy i Bieszczady?","o":["Do Karpat","Do Sudetów","Do Alp","Do Pirenejów"],"c":0,"e":"Tatry, Beskidy, Bieszczady i Pieniny to Karpaty."},{"t":"s3","f":"","q":"Który łańcuch górski leży w południowo-zachodniej Polsce?","o":["Sudety","Karpaty","Alpy","Bieszczady"],"c":0,"e":"Sudety są w południowo-zachodniej Polsce (m.in. Karkonosze)."},{"t":"s3","f":"","q":"Jaki rodzaj powierzchni zajmuje największą część Polski?","o":["Niziny","Góry","Wyżyny","Wulkany"],"c":0,"e":"Większość Polski to niziny."},{"t":"s3","f":"","q":"Jak układają się krainy w Polsce od północy ku południu?","o":["Wybrzeża, pojezierza, niziny, wyżyny, góry","Góry, wyżyny, niziny, pojezierza, wybrzeża","Niziny, góry, wybrzeża, wyżyny, pojezierza","Pojezierza, góry, niziny, wybrzeża, wyżyny"],"c":0,"e":"Polska ma pasowy układ krain: wybrzeża, pojezierza, niziny, wyżyny i góry."},{"t":"s3","f":"","q":"Gdzie w Polsce leżą pojezierza?","o":["Na północy","Na południu","Na zachodzie, przy Odrze","Na wschodzie, przy Bugu"],"c":0,"e":"Pojezierza leżą na północy: Pomorskie, Mazurskie, Suwalskie."},{"t":"s3","f":"","q":"Która z krain jest pojezierzem?","o":["Pojezierze Mazurskie","Nizina Mazowiecka","Wyżyna Lubelska","Tatry"],"c":0,"e":"Pojezierze Mazurskie to kraina jezior na północnym wschodzie."},{"t":"s3","f":"","q":"Która z krain jest niziną?","o":["Nizina Mazowiecka","Pojezierze Pomorskie","Wyżyna Małopolska","Karkonosze"],"c":0,"e":"Nizina Mazowiecka leży w centralnej i wschodniej Polsce."},{"t":"s3","f":"","q":"Która z krain jest wyżyną?","o":["Wyżyna Krakowsko-Częstochowska","Nizina Śląska","Pojezierze Suwalskie","Tatry"],"c":0,"e":"Wyżyna Krakowsko-Częstochowska to wapienna kraina z zamkami i skałkami (Jura)."},{"t":"s3","f":"","q":"Jakie wysokości n.p.m. mają niziny?","o":["0–300 m n.p.m.","300–500 m n.p.m.","Powyżej 500 m n.p.m.","Poniżej 0 m n.p.m."],"c":0,"e":"Niziny leżą na wysokości 0–300 m n.p.m."},{"t":"s3","f":"","q":"Jakim kolorem na mapie hipsometrycznej oznacza się góry?","o":["Pomarańczowym i czerwonym","Zielonym","Niebieskim","Żółtym"],"c":0,"e":"Góry mają odcienie pomarańczowej i czerwonej."},{"t":"s3","f":"","q":"Jakim kolorem na mapie hipsometrycznej oznacza się niziny?","o":["Zielonym","Pomarańczowym","Czerwonym","Niebieskim"],"c":0,"e":"Niziny są zielone."},{"t":"s3","f":"mg","q":"Które góry oznaczono na mapie E liczbą 1?","o":["Tatry","Sudety","Beskidy","Bieszczady"],"c":0,"e":"Liczba 1 to Tatry, leżące przy granicy ze Słowacją."},{"t":"s3","f":"mg","q":"Które góry oznaczono na mapie E liczbą 2?","o":["Sudety","Tatry","Bieszczady","Góry Świętokrzyskie"],"c":0,"e":"Liczba 2 to Sudety na granicy z Czechami."},{"t":"s3","f":"mg","q":"Które góry oznaczono na mapie E liczbą 3?","o":["Beskidy","Sudety","Bieszczady","Tatry"],"c":0,"e":"Liczba 3 to Beskidy w południowej Polsce, na zachód od Tatr."},{"t":"s3","f":"mg","q":"Które góry oznaczono na mapie E liczbą 4?","o":["Bieszczady","Tatry","Beskidy","Sudety"],"c":0,"e":"Liczba 4 to Bieszczady przy granicy z Ukrainą i Słowacją."},{"t":"s3","f":"mg","q":"Które góry oznaczono na mapie E liczbą 5?","o":["Góry Świętokrzyskie","Tatry","Sudety","Bieszczady"],"c":0,"e":"Liczba 5 to Góry Świętokrzyskie, leżące w głębi kraju."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 1?","o":["Pojezierze Mazurskie","Pojezierze Pomorskie","Nizinę Mazowiecką","Wyżynę Lubelską"],"c":0,"e":"Liczba 1 to Pojezierze Mazurskie (Mazury)."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 2?","o":["Pojezierze Pomorskie","Pojezierze Mazurskie","Nizinę Wielkopolską","Wyżynę Małopolską"],"c":0,"e":"Liczba 2 to Pojezierze Pomorskie."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 3?","o":["Nizinę Mazowiecką","Nizinę Wielkopolską","Pojezierze Mazurskie","Wyżynę Lubelską"],"c":0,"e":"Liczba 3 to Nizina Mazowiecka."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 4?","o":["Nizinę Wielkopolską","Nizinę Mazowiecką","Pojezierze Pomorskie","Wyżynę Krakowsko-Częstochowską"],"c":0,"e":"Liczba 4 to Nizina Wielkopolska."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 5?","o":["Wyżynę Krakowsko-Częstochowską","Wyżynę Lubelską","Nizinę Mazowiecką","Pojezierze Mazurskie"],"c":0,"e":"Liczba 5 to Wyżyna Krakowsko-Częstochowska."},{"t":"s3","f":"kr","q":"Którą krainę oznaczono na mapie F liczbą 6?","o":["Wyżynę Lubelską","Wyżynę Krakowsko-Częstochowską","Nizinę Wielkopolską","Pojezierze Mazurskie"],"c":0,"e":"Liczba 6 to Wyżyna Lubelska."},{"t":"s4","f":"","q":"Ile jest województw w Polsce?","o":["16","10","12","20"],"c":0,"e":"Od 1999 roku w Polsce jest 16 województw."},{"t":"s4","f":"","q":"Które miasto jest drugim co do wielkości w Polsce?","o":["Kraków","Gdańsk","Poznań","Szczecin"],"c":0,"e":"Po Warszawie największe są Kraków, Łódź, Wrocław, Poznań i Gdańsk."},{"t":"s4","f":"","q":"Które miasto było dawną stolicą Polski i ma na wzgórzu zamek królewski (Wawel)?","o":["Kraków","Gdańsk","Wrocław","Poznań"],"c":0,"e":"Kraków był dawniej stolicą Polski. Na Wawelu stoi zamek królewski."},{"t":"s4","f":"","q":"Jak nazywa się miasto na Wybrzeżu, które tworzy Trójmiasto z Gdynią i Sopotem?","o":["Gdańsk","Szczecin","Koszalin","Słupsk"],"c":0,"e":"Trójmiasto to Gdańsk, Gdynia i Sopot."},{"t":"s4","f":"","q":"Które miasto nazywamy „zimową stolicą Polski” i leży u stóp Tatr?","o":["Zakopane","Katowice","Kielce","Opole"],"c":0,"e":"Zakopane to największy ośrodek turystyczny w Tatrach."},{"t":"s4","f":"","q":"Które miasto jest znane z piernika i Mikołaja Kopernika?","o":["Toruń","Gdynia","Lublin","Kielce"],"c":0,"e":"Toruń to miasto rodzinne Mikołaja Kopernika, słynące z pierników."},{"t":"s4","f":"","q":"Które miasto jest sercem Górnego Śląska?","o":["Katowice","Gdańsk","Olsztyn","Szczecin"],"c":0,"e":"Katowice są stolicą woj. śląskiego i centrum Górnego Śląska."},{"t":"s4","f":"","q":"Które miasto leży nad Odrą i jest największym miastem Dolnego Śląska?","o":["Wrocław","Poznań","Opole","Katowice"],"c":0,"e":"Wrocław leży nad Odrą i jest stolicą Dolnego Śląska."},{"t":"s4","f":"","q":"Które miasto jest największym w Wielkopolsce i leży nad Wartą?","o":["Poznań","Łódź","Kalisz","Gniezno"],"c":0,"e":"Poznań leży nad Wartą i jest stolicą Wielkopolski."},{"t":"s4","f":"","q":"Które miasto leży nad Odrą w północno-zachodniej Polsce, blisko Zalewu Szczecińskiego?","o":["Szczecin","Gdańsk","Gdynia","Koszalin"],"c":0,"e":"Szczecin leży nad Odrą, niedaleko Zalewu Szczecińskiego."},{"t":"s4","f":"","q":"Która miejscowość jest sanktuarium z Jasną Górą i leży w województwie śląskim?","o":["Częstochowa","Kielce","Opole","Gliwice"],"c":0,"e":"Częstochowa z klasztorem na Jasnej Górze jest ważnym miejscem pielgrzymkowym."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa mazowieckiego?","o":["Warszawa","Radom","Płock","Siedlce"],"c":0,"e":"Stolicą woj. mazowieckiego jest Warszawa."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa małopolskiego?","o":["Kraków","Tarnów","Nowy Sącz","Zakopane"],"c":0,"e":"Stolicą Małopolski jest Kraków."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa wielkopolskiego?","o":["Poznań","Kalisz","Gniezno","Konin"],"c":0,"e":"Stolicą Wielkopolski jest Poznań."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa dolnośląskiego?","o":["Wrocław","Legnica","Wałbrzych","Jelenia Góra"],"c":0,"e":"Stolicą Dolnego Śląska jest Wrocław."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa śląskiego?","o":["Katowice","Gliwice","Częstochowa","Bielsko-Biała"],"c":0,"e":"Stolicą woj. śląskiego są Katowice."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa pomorskiego?","o":["Gdańsk","Gdynia","Słupsk","Sopot"],"c":0,"e":"Stolicą Pomorza jest Gdańsk."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa zachodniopomorskiego?","o":["Szczecin","Koszalin","Kołobrzeg","Świnoujście"],"c":0,"e":"Stolicą woj. zachodniopomorskiego jest Szczecin."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa łódzkiego?","o":["Łódź","Piotrków Trybunalski","Sieradz","Skierniewice"],"c":0,"e":"Stolicą woj. łódzkiego jest Łódź."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa lubelskiego?","o":["Lublin","Zamość","Chełm","Biała Podlaska"],"c":0,"e":"Stolicą woj. lubelskiego jest Lublin."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa podkarpackiego?","o":["Rzeszów","Przemyśl","Krosno","Sanok"],"c":0,"e":"Stolicą Podkarpacia jest Rzeszów."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa podlaskiego?","o":["Białystok","Suwałki","Łomża","Augustów"],"c":0,"e":"Stolicą Podlasia jest Białystok."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa warmińsko-mazurskiego?","o":["Olsztyn","Elbląg","Giżycko","Ełk"],"c":0,"e":"Stolicą woj. warmińsko-mazurskiego jest Olsztyn."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa świętokrzyskiego?","o":["Kielce","Sandomierz","Ostrowiec Świętokrzyski","Radom"],"c":0,"e":"Stolicą woj. świętokrzyskiego są Kielce."},{"t":"s4","f":"","q":"Które miasto jest stolicą województwa opolskiego?","o":["Opole","Nysa","Kędzierzyn-Koźle","Brzeg"],"c":0,"e":"Stolicą woj. opolskiego jest Opole."},{"t":"s4","f":"","q":"Które dwa miasta są stolicami województwa kujawsko-pomorskiego?","o":["Bydgoszcz i Toruń","Toruń i Gdańsk","Bydgoszcz i Włocławek","Grudziądz i Toruń"],"c":0,"e":"Władze województwa kujawsko-pomorskiego są w Bydgoszczy i Toruniu."},{"t":"s4","f":"","q":"Które dwa miasta są stolicami województwa lubuskiego?","o":["Gorzów Wielkopolski i Zielona Góra","Gorzów i Szczecin","Zielona Góra i Poznań","Słubice i Gorzów"],"c":0,"e":"Województwo lubuskie ma dwie stolice: Gorzów Wielkopolski i Zieloną Górę."},{"t":"s4","f":"","q":"W którym województwie leży Gdynia?","o":["W pomorskim","W zachodniopomorskim","W warmińsko-mazurskim","W kujawsko-pomorskim"],"c":0,"e":"Gdynia leży w województwie pomorskim."},{"t":"s4","f":"","q":"W którym województwie leży Zakopane?","o":["W małopolskim","W śląskim","W podkarpackim","W świętokrzyskim"],"c":0,"e":"Zakopane leży w województwie małopolskim, w Tatrach."},{"t":"s4","f":"","q":"W którym województwie leży Częstochowa?","o":["W śląskim","W łódzkim","W małopolskim","W opolskim"],"c":0,"e":"Częstochowa leży w województwie śląskim."},{"t":"s4","f":"","q":"W którym województwie leży Płock?","o":["W mazowieckim","W łódzkim","W kujawsko-pomorskim","W pomorskim"],"c":0,"e":"Płock leży nad Wisłą, w województwie mazowieckim."},{"t":"s4","f":"","q":"W którym województwie leży Przemyśl?","o":["W podkarpackim","W lubelskim","W małopolskim","W świętokrzyskim"],"c":0,"e":"Przemyśl leży nad Sanem, w województwie podkarpackim."},{"t":"s4","f":"","q":"W którym województwie leży Koszalin?","o":["W zachodniopomorskim","W pomorskim","W lubuskim","W wielkopolskim"],"c":0,"e":"Koszalin leży w województwie zachodniopomorskim."},{"t":"s4","f":"","q":"W którym województwie leży Zamość?","o":["W lubelskim","W podkarpackim","W mazowieckim","W podlaskim"],"c":0,"e":"Zamość leży w województwie lubelskim."},{"t":"s4","f":"","q":"Które województwo jest największe pod względem powierzchni i liczby ludności?","o":["Mazowieckie","Małopolskie","Pomorskie","Opolskie"],"c":0,"e":"Województwo mazowieckie jest największe i najludniejsze (stolica to Warszawa)."},{"t":"s4","f":"","q":"Które województwo jest najmniejsze pod względem powierzchni?","o":["Opolskie","Mazowieckie","Śląskie","Podlaskie"],"c":0,"e":"Najmniejsze jest województwo opolskie."},{"t":"s4","f":"","q":"Które dwa województwa leżą nad Morzem Bałtyckim?","o":["Pomorskie i zachodniopomorskie","Warmińsko-mazurskie i podlaskie","Pomorskie i wielkopolskie","Zachodniopomorskie i lubuskie"],"c":0,"e":"Wybrzeże Bałtyku mają województwa pomorskie i zachodniopomorskie."},{"t":"s4","f":"","q":"Które z województw leży przy granicy z Czechami?","o":["Dolnośląskie","Lubuskie","Podlaskie","Pomorskie"],"c":0,"e":"Dolnośląskie, opolskie i śląskie leżą przy granicy z Czechami."},{"t":"s4","f":"","q":"Które z województw leży przy granicy z Ukrainą?","o":["Lubelskie","Pomorskie","Śląskie","Wielkopolskie"],"c":0,"e":"Z Ukrainą graniczą m.in. województwa lubelskie i podkarpackie."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 1?","o":["Warszawa","Łódź","Kraków","Lublin"],"c":0,"e":"Liczba 1 to stolica, Warszawa, leżąca w środkowo-wschodniej Polsce."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 2?","o":["Kraków","Katowice","Wrocław","Rzeszów"],"c":0,"e":"Liczba 2 to Kraków na południu kraju."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 3?","o":["Gdańsk","Szczecin","Gdynia","Koszalin"],"c":0,"e":"Liczba 3 leży nad Zatoką Gdańską: to Gdańsk."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 4?","o":["Wrocław","Poznań","Opole","Katowice"],"c":0,"e":"Liczba 4 to Wrocław nad Odrą."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 5?","o":["Poznań","Wrocław","Łódź","Szczecin"],"c":0,"e":"Liczba 5 to Poznań nad Wartą."},{"t":"s4","f":"mc1","q":"Które miasto oznaczono na mapie A liczbą 6?","o":["Szczecin","Poznań","Gdańsk","Zielona Góra"],"c":0,"e":"Liczba 6 to Szczecin."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 1?","o":["Łódź","Warszawa","Kielce","Poznań"],"c":0,"e":"Liczba 1 leży w centrum kraju: to Łódź."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 2?","o":["Lublin","Białystok","Rzeszów","Kielce"],"c":0,"e":"Liczba 2 leży we wschodniej Polsce: to Lublin."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 3?","o":["Katowice","Kraków","Opole","Rzeszów"],"c":0,"e":"Liczba 3 to Katowice na Górnym Śląsku."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 4?","o":["Białystok","Olsztyn","Lublin","Łódź"],"c":0,"e":"Liczba 4 to Białystok, stolica Podlasia."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 5?","o":["Olsztyn","Białystok","Toruń","Bydgoszcz"],"c":0,"e":"Liczba 5 leży na Pojezierzu Mazurskim: to Olsztyn."},{"t":"s4","f":"mc2","q":"Które miasto oznaczono na mapie B liczbą 6?","o":["Rzeszów","Lublin","Kraków","Kielce"],"c":0,"e":"Liczba 6 to Rzeszów na Podkarpaciu."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 1?","o":["Toruń","Bydgoszcz","Płock","Włocławek"],"c":0,"e":"Liczba 1 to Toruń nad Wisłą."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 2?","o":["Kielce","Radom","Rzeszów","Lublin"],"c":0,"e":"Liczba 2 to Kielce przy Górach Świętokrzyskich."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 3?","o":["Opole","Wrocław","Katowice","Częstochowa"],"c":0,"e":"Liczba 3 to Opole nad Odrą."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 4?","o":["Zielona Góra","Poznań","Szczecin","Wrocław"],"c":0,"e":"Liczba 4 to Zielona Góra."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 5?","o":["Bydgoszcz","Toruń","Gdańsk","Olsztyn"],"c":0,"e":"Liczba 5 to Bydgoszcz."},{"t":"s4","f":"mc3","q":"Które miasto oznaczono na mapie C liczbą 6?","o":["Gdynia","Gdańsk","Hel","Sopot"],"c":0,"e":"Liczba 6 to Gdynia, port tuż obok Gdańska."}];
+  var OPEN = [{"t":"s1","q":"Wymień wszystkich sąsiadów Polski i podaj, w której części kraju (zachód, południe, wschód, północ) leży każdy z nich.","m":"Niemcy – zachód, Czechy i Słowacja – południe, Ukraina i Białoruś – wschód, Litwa i Rosja (obwód królewiecki) – północny wschód. Na północy jest Morze Bałtyckie."},{"t":"s2","q":"Opisz przebieg Wisły: gdzie ma źródło, przez które większe miasta płynie i do jakiego morza uchodzi. Podaj też jedną drugą dużą rzekę Polski.","m":"Wisła ma źródło w Beskidzie Śląskim na południu, płynie przez Kraków, Warszawę i Toruń i uchodzi do Morza Bałtyckiego koło Gdańska. Drugą dużą rzeką jest Odra (Wrocław, Szczecin)."},{"t":"s3","q":"Opisz układ krain geograficznych Polski od północy do południa i podaj po jednym przykładzie (np. nazwę pojezierza, niziny, wyżyny, gór).","m":"Od północy: wybrzeże Bałtyku, pojezierza (Mazurskie), niziny (Mazowiecka), wyżyny (Krakowsko-Częstochowska), góry (Tatry, najwyższy szczyt Rysy)."},{"t":"s4","q":"Wypisz pięć największych miast Polski i podaj, w którym województwie leży każde z nich.","m":"Warszawa – mazowieckie, Kraków – małopolskie, Łódź – łódzkie, Wrocław – dolnośląskie, Poznań – wielkopolskie (także Gdańsk – pomorskie)."}];
+
+  var COUNT = {}; LESSONS.forEach(function(x){ COUNT[x.k]=0; });
+  POOL.forEach(function(q){ COUNT[q.t]++; });
+
+  var LS_BEST = 'geo_polska_best_v1';
+  var LS_DRAFT = 'geo_polska_draft_v1';
+  var cur = { seed:0, topics:[], n:20, withOpen:true, items:[], open:[], checked:false };
+  var introSel = {}; LESSONS.forEach(function(x){ introSel[x.k]=true; });
+
+  /* ---------- build a variant ---------- */
+  function build(seed, topics, n, withOpen){
+    rng = mulberry32(seed);
+    var order = shuffle(topics);
+    var lists = {}; order.forEach(function(t){ lists[t] = shuffle(POOL.filter(function(q){ return q.t === t; })); });
+    var picked = [], seen = {};
+    var guard = 0;
+    while (picked.length < n && guard < 5000){
+      var progressed = false;
+      for (var i=0;i<order.length && picked.length<n;i++){
+        var L = lists[order[i]];
+        while (L.length){
+          var q = L.shift();
+          if (seen[q.q]) continue;
+          seen[q.q] = 1; picked.push(q); progressed = true; break;
+        }
+      }
+      if (!progressed) break;
+      guard++;
+    }
+    picked.sort(function(a,b){ return topics.indexOf(a.t) - topics.indexOf(b.t) || 0; });
+    var items = picked.map(function(q){
+      var perm = shuffle([0,1,2,3]);
+      return { t:q.t, f:q.f||'', q:q.q, o:perm.map(function(i){ return q.o[i]; }), c:perm.indexOf(q.c), e:q.e||'' };
+    });
+    var open = withOpen ? OPEN.filter(function(o){ return topics.indexOf(o.t) !== -1; }) : [];
+    return { items:items, open:open };
+  }
+
+  /* ---------- hash ---------- */
+  function parseHash(){
+    var o = {}; var h = location.hash.replace(/^#/,''); if (!h) return o;
+    h.split('&').forEach(function(kv){ var a = kv.split('='); if (a[0]) o[a[0]] = decodeURIComponent(a.slice(1).join('=')||''); });
+    return o;
+  }
+  function setHash(){
+    var all = cur.topics.length === LESSONS.length;
+    var h = '#w='+cur.seed + (all ? '' : '&t='+cur.topics.join(',')) + (cur.n!==20 ? '&n='+cur.n : '') + (cur.withOpen ? '' : '&o=0');
+    try{ history.replaceState(null,'',location.pathname+location.search+h); }catch(e){ location.hash = h; }
+  }
+  function clearHash(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; } }
+  function randomSeed(){ return Math.floor(Math.random()*900000)+100000; }
+
+  /* ---------- intro ---------- */
+  function selectedTopics(){ return LESSONS.filter(function(x){ return introSel[x.k]; }).map(function(x){ return x.k; }); }
+  function renderIntro(){
+    $('tchips').innerHTML = LESSONS.map(function(x,i){
+      return '<button type="button" class="tchip'+(introSel[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+(!!introSel[x.k])+'">'+(i+1)+'. '+esc(x.l)+'<span class="tp">str. '+x.pg+'</span></button>';
+    }).join('');
+    var sel = selectedTopics();
+    var avail = POOL.filter(function(q){ return introSel[q.t]; }).length;
+    var n = Math.min(parseInt($('selN').value,10), avail);
+    var open = $('chkOpen').checked ? OPEN.filter(function(o){ return introSel[o.t]; }).length : 0;
+    $('introSum').innerHTML = sel.length ? 'Test: <b>'+n+'</b> pytań zamkniętych (maks. <b>'+n+'</b> pkt)' + (open ? ' + <b>'+open+'</b> zadania otwarte' : '') : 'Zaznacz przynajmniej jeden temat.';
+    $('btnStart').disabled = !sel.length; $('btnStart').style.opacity = sel.length ? '1' : '.5';
+    var best = loadJSON(LS_BEST, 0);
+    $('bestHint').textContent = best > 0 ? ('Najlepszy wynik testu z całego rozdziału (20 pytań): '+best+'/20') : '';
+  }
+  $('tchips').addEventListener('click', function(e){
+    var b = e.target.closest('.tchip'); if (!b) return;
+    var k = b.getAttribute('data-k'); introSel[k] = !introSel[k]; renderIntro();
+  });
+  $('btnAll').addEventListener('click', function(){ LESSONS.forEach(function(x){ introSel[x.k]=true; }); renderIntro(); });
+  $('selN').addEventListener('change', renderIntro);
+  $('chkOpen').addEventListener('change', renderIntro);
+  $('btnStart').addEventListener('click', function(){ openSheet(randomSeed(), selectedTopics(), parseInt($('selN').value,10), $('chkOpen').checked, true); });
+  function showIntro(){ $('viewIntro').hidden = false; $('viewSheet').hidden = true; window.scrollTo(0,0); renderIntro(); }
+
+  /* ---------- sheet ---------- */
+  function openSheet(seed, topics, n, withOpen, fresh){
+    cur.seed = seed; cur.topics = LESSONS.map(function(x){return x.k;}).filter(function(k){ return topics.indexOf(k)!==-1; });
+    cur.n = n; cur.withOpen = withOpen; cur.checked = false;
+    var b = build(seed, cur.topics, n, withOpen);
+    cur.items = b.items; cur.open = b.open;
+    setHash();
+    $('viewIntro').hidden = true; $('viewSheet').hidden = false;
+    renderSheet();
+    if (fresh) saveDraft(); else restoreDraft();
+    window.scrollTo(0,0);
+  }
+  function qHTML(it, i){
+    var h = '<section class="q" data-i="'+i+'"><div class="q-head"><span class="q-num">'+(i+1)+'</span><span class="q-text">'+esc(it.q)+'</span><span class="q-tag">'+esc(LABEL[it.t])+'</span></div>'+(it.f && FIGS[it.f] ? '<div class="fig" role="group">'+FIGS[it.f]+'</div>' : '')+'<div class="opts">';
+    h += it.o.map(function(txt,k){ return '<button type="button" class="opt" data-k="'+k+'" aria-pressed="false"><span class="ol">'+LETTERS[k]+')</span><span class="ot">'+esc(txt)+'</span></button>'; }).join('');
+    h += '</div><div class="q-res screen-only"></div></section>';
+    return h;
+  }
+  function oHTML(o, i){
+    var num = cur.items.length + i + 1;
+    return '<section class="q open" data-o="'+i+'"><div class="q-head"><span class="q-num">'+num+'</span><span class="q-text">'+esc(o.q)+'</span><span class="q-tag">'+esc(LABEL[o.t])+'</span></div>'+
+      '<textarea class="oa screen-only" data-o="'+i+'" rows="3" placeholder="Wpisz odpowiedź własnymi słowami…"></textarea>'+
+      '<div class="lines print-only"><i></i><i></i><i></i><i></i></div>'+
+      '<button type="button" class="btn small secondary model-btn screen-only" data-model="'+i+'">Pokaż wzorcową odpowiedź</button>'+
+      '<div class="model screen-only" data-model-box="'+i+'" hidden><b>Wzorcowa odpowiedź:</b> '+esc(o.m)+'</div></section>';
+  }
+  function renderSheet(){
+    $('closedQs').innerHTML = cur.items.map(qHTML).join('');
+    $('openQs').innerHTML = cur.open.map(oHTML).join('');
+    $('openWrap').hidden = !cur.open.length;
+    $('variantLabel').textContent = 'Wariant nr ' + cur.seed;
+    $('sheetSub').textContent = cur.items.length + ' pytań zamkniętych' + (cur.open.length ? ' + ' + cur.open.length + ' zad. otwarte' : '') + ' · wariant ' + cur.seed;
+    $('phMax').textContent = '/ ' + cur.items.length + ' pkt';
+    $('phMeta').textContent = 'Wariant ' + cur.seed + (cur.topics.length === LESSONS.length ? '' : ' · tematy: ' + cur.topics.map(function(k){ return LABEL[k]; }).join(', '));
+    $('summary').hidden = true; $('summary').innerHTML = '';
+    $('checkRow').hidden = false;
+    $('keySheet').innerHTML = keyHTML();
+    $('keySheet').classList.remove('show'); $('btnToggleKey').textContent = 'Pokaż klucz';
+  }
+  function keyHTML(){
+    var h = '<h2>Klucz odpowiedzi — wariant '+cur.seed+' ('+cur.items.length+' pkt)</h2>';
+    cur.items.forEach(function(it,i){
+      h += '<div class="key-row"><span class="kn">'+(i+1)+'.</span><span class="ka">'+LETTERS[it.c]+'</span>'+esc(it.o[it.c]) + (it.e ? '<span class="kx">'+esc(it.e)+'</span>' : '') + '</div>';
+    });
+    cur.open.forEach(function(o,i){
+      h += '<div class="key-row"><span class="kn">'+(cur.items.length+i+1)+'.</span><b>Zadanie otwarte.</b> '+esc(o.m)+'</div>';
+    });
+    return h;
+  }
+
+  /* ---------- answers: read / draft ---------- */
+  function readAnswers(){
+    var a = { c:[], o:[] };
+    cur.items.forEach(function(it,i){
+      var el = $('closedQs').querySelector('.q[data-i="'+i+'"] .opt[aria-pressed="true"]');
+      a.c.push(el ? parseInt(el.getAttribute('data-k'),10) : -1);
+    });
+    cur.open.forEach(function(o,i){ var t = $('openQs').querySelector('textarea[data-o="'+i+'"]'); a.o.push(t ? t.value : ''); });
+    return a;
+  }
+  function anyAnswered(){ var a = readAnswers(); return a.c.some(function(v){return v>=0;}) || a.o.some(function(v){return v.trim()!=='';}); }
+  function saveDraft(){ saveJSON(LS_DRAFT, { seed:cur.seed, topics:cur.topics, n:cur.n, o:cur.withOpen, answers:readAnswers(), checked:cur.checked }); }
+  function restoreDraft(){
+    var d = loadJSON(LS_DRAFT, null);
+    if (!d || d.seed !== cur.seed || (d.topics||[]).join(',') !== cur.topics.join(',') || d.n !== cur.n || d.o !== cur.withOpen){ saveDraft(); return; }
+    var a = d.answers || {c:[],o:[]};
+    cur.items.forEach(function(it,i){
+      var k = a.c[i];
+      if (k >= 0){ var el = $('closedQs').querySelector('.q[data-i="'+i+'"] .opt[data-k="'+k+'"]'); if (el) el.setAttribute('aria-pressed','true'); }
+    });
+    cur.open.forEach(function(o,i){ var t = $('openQs').querySelector('textarea[data-o="'+i+'"]'); if (t && a.o[i]) t.value = a.o[i]; });
+    if (d.checked) checkTest(true);
+  }
+
+  $('closedQs').addEventListener('click', function(e){
+    var b = e.target.closest('.opt'); if (!b || cur.checked) return;
+    var q = b.closest('.q'); var all = q.querySelectorAll('.opt');
+    for (var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', all[i]===b ? 'true' : 'false');
+    saveDraft();
+  });
+  $('openQs').addEventListener('input', function(){ saveDraft(); });
+  $('openQs').addEventListener('click', function(e){
+    var b = e.target.closest('.model-btn'); if (!b) return;
+    var box = $('openQs').querySelector('[data-model-box="'+b.getAttribute('data-model')+'"]');
+    var show = box.hidden; box.hidden = !show; b.textContent = show ? 'Ukryj wzorcową odpowiedź' : 'Pokaż wzorcową odpowiedź';
+  });
+
+  /* ---------- check ---------- */
+  function checkTest(silent){
+    var a = readAnswers(), got = 0, byTopic = {};
+    cur.items.forEach(function(it,i){
+      var ok = a.c[i] === it.c;
+      if (!silent && window.Nauka) Nauka.answered({type:'mcq', q:it.q, o:it.o, c:it.c, e:it.e||''}, ok);
+      if (ok) got++;
+      if (!byTopic[it.t]) byTopic[it.t] = {c:0,t:0};
+      byTopic[it.t].t++; if (ok) byTopic[it.t].c++;
+      var qEl = $('closedQs').querySelector('.q[data-i="'+i+'"]');
+      qEl.classList.add('checked');
+      var opts = qEl.querySelectorAll('.opt');
+      for (var k=0;k<opts.length;k++){
+        opts[k].disabled = true;
+        if (k === it.c) opts[k].classList.add('correct');
+        else if (k === a.c[i]) opts[k].classList.add('wrong');
+      }
+      var res = qEl.querySelector('.q-res');
+      res.innerHTML = (ok ? '<b class="good">✓ Dobrze.</b> ' : '<b class="bad">✗ ' + (a.c[i] < 0 ? 'Brak odpowiedzi.' : 'Błędnie.') + '</b> Poprawna odpowiedź: ' + esc(LETTERS[it.c]+') '+it.o[it.c]) + '. ') + esc(it.e);
+    });
+    var tas = $('openQs').querySelectorAll('textarea'); for (var t=0;t<tas.length;t++) tas[t].disabled = true;
+    var boxes = $('openQs').querySelectorAll('.model'); for (var m=0;m<boxes.length;m++) boxes[m].hidden = false;
+    var mb = $('openQs').querySelectorAll('.model-btn'); for (var n=0;n<mb.length;n++) mb[n].hidden = true;
+    cur.checked = true; $('checkRow').hidden = true;
+    renderSummary(got, cur.items.length, byTopic);
+    if (!silent){
+      if (window.Nauka) Nauka.attempt({score:got, max:cur.items.length});
+      if (cur.topics.length === LESSONS.length && cur.n === 20){ var best = loadJSON(LS_BEST, 0); if (got > best) saveJSON(LS_BEST, got); }
+      saveDraft();
+      $('summary').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    return { got:got, total:cur.items.length, byTopic:byTopic };
+  }
+  function renderSummary(got, total, byTopic){
+    var pct = total ? Math.round(got/total*100) : 0;
+    var msg = pct >= 90 ? 'Świetnie! Jesteś gotowy na sprawdzian 🏆' : pct >= 75 ? 'Bardzo dobrze — powtórz jeszcze błędy.' : pct >= 50 ? 'Nieźle, ale warto jeszcze powtórzyć lekcje.' : 'Wróć do lekcji w podręczniku i przećwicz tematy osobno.';
+    var weak = Object.keys(byTopic).filter(function(k){ return byTopic[k].c/byTopic[k].t < 0.7; }).map(function(k){ return LABEL[k]; });
+    var h = '<div class="sub">Twój wynik (pytania zamknięte)</div><div class="sc">'+got+'/'+total+'</div><div class="sub">'+pct+'%</div><div class="msg">'+msg+'</div>';
+    if (weak.length) h += '<div class="weak"><b>Do powtórki:</b> '+esc(weak.join(', '))+'</div>';
+    if (cur.open.length) h += '<div class="weak">Zadania otwarte porównaj z wzorcowymi odpowiedziami powyżej i oceń samodzielnie.</div>';
+    h += '<div class="breakdown">'+LESSONS.filter(function(x){ return byTopic[x.k]; }).map(function(x){
+      var d = byTopic[x.k], pc = d.t ? Math.round(d.c/d.t*100) : 0;
+      return '<div class="breakdown-row"><span class="bl">'+esc(x.l)+'</span><span class="bt"><span class="bf" style="width:'+pc+'%"></span></span><span class="bv">'+d.c+'/'+d.t+'</span></div>';
+    }).join('')+'</div>';
+    h += '<div class="btn-row"><button class="btn" id="btnAgainNew">Nowy wariant</button><button class="btn secondary" id="btnAgainSame">Ten sam wariant od nowa</button><button class="btn secondary" id="btnPrintAfter">Drukuj test</button></div>';
+    var el = $('summary'); el.innerHTML = h; el.hidden = false;
+    $('btnAgainNew').addEventListener('click', newVariant);
+    $('btnAgainSame').addEventListener('click', function(){ saveJSON(LS_DRAFT, null); openSheet(cur.seed, cur.topics, cur.n, cur.withOpen, true); });
+    $('btnPrintAfter').addEventListener('click', function(){ doPrint('test'); });
+  }
+  $('btnCheck').addEventListener('click', function(){ checkTest(false); });
+
+  /* ---------- toolbar / print ---------- */
+  function newVariant(){
+    if (!cur.checked && anyAnswered() && !window.confirm('Rozpocząć nowy wariant? Wpisane odpowiedzi zostaną utracone.')) return;
+    openSheet(randomSeed(), cur.topics, cur.n, cur.withOpen, true);
+  }
+  $('btnNew').addEventListener('click', newVariant);
+  $('btnTopics').addEventListener('click', function(){
+    if (!cur.checked && anyAnswered() && !window.confirm('Wrócić do wyboru tematów? Wpisane odpowiedzi zostaną utracone.')) return;
+    saveJSON(LS_DRAFT, null); clearHash(); showIntro();
+  });
+  $('btnToggleKey').addEventListener('click', function(){
+    var k = $('keySheet'), on = !k.classList.contains('show');
+    k.classList.toggle('show', on); $('btnToggleKey').textContent = on ? 'Ukryj klucz' : 'Pokaż klucz';
+  });
+  function doPrint(mode){ document.body.setAttribute('data-print', mode); setTimeout(function(){ window.print(); }, 60); }
+  window.addEventListener('afterprint', function(){ document.body.removeAttribute('data-print'); });
+  $('btnPrintTest').addEventListener('click', function(){ doPrint('test'); });
+  $('btnPrintKey').addEventListener('click', function(){ doPrint('key'); });
+
+  /* ---------- boot ---------- */
+  window.__HT = { build:build, POOL:POOL, OPEN:OPEN, getCur:function(){ return cur; }, check:checkTest };
+  (function boot(){
+    var o = parseHash(), seed = parseInt(o.w,10);
+    var tp = (o.t ? o.t.split(',') : LESSONS.map(function(x){return x.k;})).filter(function(k){ return LABEL[k]; });
+    if (!tp.length) tp = LESSONS.map(function(x){return x.k;});
+    LESSONS.forEach(function(x){ introSel[x.k] = tp.indexOf(x.k) !== -1; });
+    var n = [10,20,30].indexOf(parseInt(o.n,10)) !== -1 ? parseInt(o.n,10) : 20;
+    $('selN').value = String(n); $('chkOpen').checked = o.o !== '0';
+    if (seed > 0 && seed < 2147483647) openSheet(seed, tp, n, o.o !== '0', false);
+    else showIntro();
+  })();
+})();
+</script>

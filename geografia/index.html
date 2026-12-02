@@ -75,6 +75,11 @@
     <div class="topic-list" id="ch1"></div>
   </div>
 
+  <div class="chapter">
+    <div class="chapter__head"><span class="chapter__badge">PL</span><span class="chapter__title">Polska — wiadomości</span></div>
+    <div class="topic-list" id="chPL"></div>
+  </div>
+
   <p class="progress-note">Kolejne rozdziały (Krajobrazy Polski, Lądy i oceany, Krajobrazy świata) będą się tu pojawiać.</p>
 </div>
 
@@ -92,6 +97,9 @@
       {t:'Podsumowanie rozdziału 1 — test całego rozdziału (do druku lub na tablecie)', pg:28, href:'test-rozdzial-1/', ready:true, badge:'test'}
     ]
   };
+  chapters.chPL = [
+      {t:'Polska na mapie: rzeki, góry, miasta i województwa — test (do druku lub na tablecie)', pg:null, href:'polska-na-mapie/', ready:true, badge:'test'}
+  ];
   Object.keys(chapters).forEach(function(id){
     var el = document.getElementById(id);
     if (!el) return;
