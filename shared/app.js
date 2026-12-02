@@ -43,6 +43,7 @@
     {s:'biologia', k:'bio_komorka_roslinna_best_v1', l:'Komórka roślinna. Inne rodzaje komórek', h:'biologia/komorka-roslinna/', mx:10},
     {s:'biologia', k:'bio_grzyby_porosty_best_v1', l:'Grzyby i porosty', h:'biologia/grzyby-porosty/', mx:10},
     {s:'biologia', k:'bio_budowa_komorek_best_v1', l:'Budowa komórek — test', h:'biologia/test-budowa-komorek/', mx:36},
+    {s:'biologia', k:'bio_oddychanie_best_v1', l:'Sprawdzian: Oddychanie organizmów', h:'biologia/test-oddychanie/', mx:20},
     {s:'historia', k:'hist_zycie_pierwszych_ludzi_best_v1', l:'Życie pierwszych ludzi', h:'historia/zycie-pierwszych-ludzi/', mx:10},
     {s:'historia', k:'hist_mezopotamia_best_v1', l:'Miasta-państwa Mezopotamii', h:'historia/miasta-panstwa-mezopotamii/', mx:10},
     {s:'historia', k:'hist_egipt_faraonow_best_v1', l:'W Egipcie faraonów', h:'historia/w-egipcie-faraonow/', mx:10},

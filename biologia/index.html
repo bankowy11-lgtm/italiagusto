@@ -102,7 +102,7 @@
       {t:'Komórka roślinna. Inne rodzaje komórek', pg:33, href:'komorka-roslinna/'},
       {t:'Samożywność', pg:39, href:null},
       {t:'Cudzożywność', pg:44, href:null},
-      {t:'Sposoby oddychania organizmów', pg:49, href:null},
+      {t:'Sposoby oddychania organizmów', pg:49, href:'test-oddychanie/'},
       {t:'Podsumowanie rozdziału II', pg:54, href:null, review:true}
     ],
     ch3: [
@@ -132,7 +132,8 @@
   (function(){
     var el = document.getElementById('ch0');
     var list = [
-      {t:'Budowa komórki: zwierzęcej, roślinnej, grzybowej i bakteryjnej — test (do druku lub na tablecie)', pg:'29–38', href:'test-budowa-komorek/'}
+      {t:'Budowa komórki: zwierzęcej, roślinnej, grzybowej i bakteryjnej — test (do druku lub na tablecie)', pg:'29–38', href:'test-budowa-komorek/'},
+      {t:'Oddychanie organizmów — sprawdzian (do druku lub na tablecie)', pg:'49', href:'test-oddychanie/'}
     ];
     el.innerHTML = list.map(function(item, i){
       return '<a class="topic" href="'+item.href+'">'+
