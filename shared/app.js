@@ -306,8 +306,10 @@
       var e = list[0], n = daysBetween(t, e.date);
       var key = 'nauka_exam_banner_' + e.id + '_' + t;
       try{ if (sessionStorage.getItem(key)) return; }catch(err){}
-      var sj = SUBJECTS[e.s] ? SUBJECTS[e.s].l.toLowerCase() : '';
-      var when = n === 0 ? 'DZIŚ jest sprawdzian' : n === 1 ? 'JUTRO sprawdzian' : 'Za ' + n + ' ' + plural(n,'dzień','dni','dni') + ' sprawdzian';
+      var GEN = { 'matematyka':'matematyki', 'jezyk-polski':'języka polskiego', 'jezyk-angielski':'języka angielskiego', 'biologia':'biologii', 'historia':'historii', 'geografia':'geografii' };
+      var sj = GEN[e.s] || '';
+      var kind = /^kartkówka/i.test(e.title || '') ? 'kartkówka' : 'sprawdzian';
+      var when = n === 0 ? 'DZIŚ ' + (kind === 'kartkówka' ? 'jest kartkówka' : 'jest sprawdzian') : n === 1 ? 'JUTRO ' + kind : 'Za ' + n + ' ' + plural(n,'dzień','dni','dni') + ' ' + kind;
       var d = e.date.split('-'), ds = parseInt(d[2],10) + '.' + d[1] + '.' + d[0];
       var tail = n === 0 ? 'Powodzenia!' : n === 1 ? 'Dziś ostatnie powtórki, a potem spokojny sen.' : n <= 3 ? 'Czas na powtórki i pełny test.' : 'Zacznij powtórki, pomaga jeden test dziennie.';
       var cat = e.topics && e.topics[0] ? BYKEY[e.topics[0]] : null;
@@ -316,7 +318,7 @@
       el.setAttribute('role', 'status');
       el.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:' + bg + ';color:#fff;font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;';
       var span = document.createElement('span'); span.style.flex = '1 1 240px';
-      span.textContent = '📅 ' + when + (sj ? ' z ' + (sj === 'matematyka' ? 'matematyki' : sj) : '') + ' (' + ds + '): ' + (e.title || '') + '. ' + tail;
+      span.textContent = '📅 ' + when + (sj ? ' z ' + sj : '') + ' (' + ds + '): ' + (e.title || '') + '. ' + tail;
       el.appendChild(span);
       if (cat){ var a = document.createElement('a'); a.href = BASE + cat.h; a.textContent = 'Ćwicz teraz'; a.style.cssText = 'color:#fff;font-weight:800;text-decoration:underline;'; el.appendChild(a); }
       var pa = document.createElement('a'); pa.href = BASE + 'plan/'; pa.textContent = 'Plan'; pa.style.cssText = 'color:#fff;text-decoration:underline;'; el.appendChild(pa);
