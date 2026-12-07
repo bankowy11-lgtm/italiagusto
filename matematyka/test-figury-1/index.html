@@ -336,7 +336,7 @@
     var avail = POOL.filter(function(q){ return introSel[q.t]; }).length;
     var n = Math.min(parseInt($('selN').value,10), avail);
     var open = $('chkOpen').checked ? OPEN.filter(function(o){ return introSel[o.t]; }).length : 0;
-    $('introSum').innerHTML = sel.length ? 'Test: <b>'+n+'</b> pytań zamkniętych (maks. <b>'+n+'</b> pkt)' + (open ? ' + <b>'+open+'</b> zadania otwarte' : '') : 'Zaznacz przynajmniej jedną lekcję.';
+    $('introSum').innerHTML = sel.length ? 'Test: <b>'+n+'</b> pytań zamkniętych (maks. <b>'+n+'</b> pkt)' + (open ? ' + <b>'+open+'</b> '+(open===1 ? 'zadanie otwarte' : (open%10>=2 && open%10<=4 && (open%100<12 || open%100>14)) ? 'zadania otwarte' : 'zadań otwartych') : '') : 'Zaznacz przynajmniej jedną lekcję.';
     $('btnStart').disabled = !sel.length; $('btnStart').style.opacity = sel.length ? '1' : '.5';
     var best = loadJSON(LS_BEST, 0);
     $('bestHint').textContent = best > 0 ? ('Najlepszy wynik testu z całego rozdziału (20 pytań): '+best+'/20') : '';

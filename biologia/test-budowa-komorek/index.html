@@ -381,7 +381,7 @@
     var n = Math.min(parseInt($('selN').value,10), avail);
     var tpts = $('chkTable').checked ? N_ROWS * tableCols(sel).length : 0;
     var open = $('chkOpen').checked ? Math.min(N_OPEN, OPEN.filter(function(o){ return introSel[o.t] || o.t==='p'; }).length) : 0;
-    $('introSum').innerHTML = sel.length ? ('Test: <b>'+n+'</b> pytań zamkniętych' + (tpts ? ' + tabela (<b>'+tpts+'</b> pól)' : '') + ' = maks. <b>'+(n+tpts)+'</b> pkt' + (open ? ' + <b>'+open+'</b> zadania otwarte' : '')) : 'Zaznacz przynajmniej jeden rodzaj komórki.';
+    $('introSum').innerHTML = sel.length ? ('Test: <b>'+n+'</b> pytań zamkniętych' + (tpts ? ' + tabela (<b>'+tpts+'</b> pól)' : '') + ' = maks. <b>'+(n+tpts)+'</b> pkt' + (open ? ' + <b>'+open+'</b> '+(open===1 ? 'zadanie otwarte' : (open%10>=2 && open%10<=4 && (open%100<12 || open%100>14)) ? 'zadania otwarte' : 'zadań otwartych') : '')) : 'Zaznacz przynajmniej jeden rodzaj komórki.';
     $('btnStart').disabled = !sel.length; $('btnStart').style.opacity = sel.length ? '1' : '.5';
     var best = loadJSON(LS_BEST, 0);
     $('bestHint').textContent = best > 0 ? ('Najlepszy wynik pełnego testu (20 pytań + tabela): '+best+'/36') : '';
