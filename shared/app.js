@@ -49,6 +49,7 @@
     {s:'historia', k:'hist_egipt_faraonow_best_v1', l:'W Egipcie faraonów', h:'historia/w-egipcie-faraonow/', mx:10},
     {s:'historia', k:'hist_rozdzial1_best_v1', l:'Test z rozdziału I (historia)', h:'historia/test-rozdzial-1/', mx:20},
     {s:'historia', k:'hist_rozdzial2_best_v1', l:'Test: Sparta, wojny z Persami i kultura Grecji', h:'historia/test-rozdzial-2/', mx:20},
+    {s:'historia', k:'hist_rozdzial3_best_v1', l:'Sprawdzian: Starożytny Rzym', h:'historia/test-rozdzial-3/', mx:20},
     {s:'geografia', k:'geo_mapa_i_skala_best_v1', l:'Mapa i skala', h:'geografia/mapa-i-skala/', mx:10},
     {s:'geografia', k:'geo_rozdzial1_best_v1', l:'Test z rozdziału 1: Mapa Polski', h:'geografia/test-rozdzial-1/', mx:20},
     {s:'geografia', k:'geo_polska_best_v1', l:'Polska na mapie: rzeki, góry, miasta', h:'geografia/polska-na-mapie/', mx:20}
@@ -159,6 +160,7 @@
   var K_PLANX = 'nauka_plan_removed_v1';
   /* Sprawdziany wpisane na stałe (widoczne na każdym urządzeniu, z przypomnieniami w aplikacji). */
   var BUILTIN_EXAMS = [
+    { id:'b-hist-rzym-20261216', date:'2026-12-16', s:'historia', title:'Sprawdzian: Starożytny Rzym', topics:['hist_rozdzial3_best_v1'], builtin:true },
     { id:'b-bio-oddychanie-20261203', date:'2026-12-03', s:'biologia', title:'Kartkówka: Oddychanie organizmów', topics:['bio_oddychanie_best_v1'], builtin:true },
     { id:'b-ang-unit2-20261204', date:'2026-12-04', s:'jezyk-angielski', title:'Sprawdzian: Test Unit 2', topics:['ang_unit2_best_v1'], builtin:true },
     { id:'b-mat-dzial2-20261209', date:'2026-12-09', s:'matematyka', title:'Sprawdzian: Figury geometryczne (dział II)', topics:['geom_figury1_best_v1'], builtin:true }
