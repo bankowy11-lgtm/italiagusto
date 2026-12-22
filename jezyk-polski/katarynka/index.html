@@ -1,0 +1,548 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katarynka: test z lektury — Język polski</title>
+<meta name="theme-color" content="#8c3a4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Katarynka">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiM4YzNhNGYiLz4KPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmYmVlZjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ+Cjwvc3ZnPgo=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiM4YzNhNGYiLz4KPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmYmVlZjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ+Cjwvc3ZnPgo=">
+<style>
+  :root{
+    --paper:#faf5f6; --paper-2:#f2e8ea; --grid-line: rgba(120,60,80,0.09);
+    --ink:#291b1f; --ink-soft:#6b5a5e; --card:#ffffff; --card-edge: rgba(41,27,31,0.11);
+    --accent:#8c3a4f; --accent-ink:#ffffff; --accent-soft:#f1dde1;
+    --good:#2f9e6e; --good-soft:#e1f5ec; --bad:#c0483f; --bad-soft:#f8e2df;
+    --sans: -apple-system, "Segoe UI", system-ui, Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1a1315; --paper-2:#20181b; --grid-line: rgba(200,150,165,0.09);
+      --ink:#f0e6e8; --ink-soft:#ab9599; --card:#251b1e; --card-edge: rgba(255,255,255,0.08);
+      --accent:#e07a95; --accent-ink:#200a10; --accent-soft:#3a2228;
+      --good:#4fc98d; --good-soft:#173226; --bad:#e07a6f; --bad-soft:#3a201c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1a1315; --paper-2:#20181b; --grid-line: rgba(200,150,165,0.09);
+    --ink:#f0e6e8; --ink-soft:#ab9599; --card:#251b1e; --card-edge: rgba(255,255,255,0.08);
+    --accent:#e07a95; --accent-ink:#200a10; --accent-soft:#3a2228;
+    --good:#4fc98d; --good-soft:#173226; --bad:#e07a6f; --bad-soft:#3a201c;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/32px 32px, var(--paper);
+    color: var(--ink); font-family: var(--sans); min-height:100vh; -webkit-text-size-adjust: 100%;
+  }
+  *:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  h1,h2{ text-wrap:balance; }
+  [hidden]{ display:none !important; }
+
+  .topbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px; padding:10px 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--card-edge); }
+  .topbar a.back{ color:var(--ink-soft); text-decoration:none; font-size:13px; font-weight:600; display:flex; align-items:center; gap:4px; }
+  .app-name{ font-weight:800; font-size:15px; margin-left:8px; }
+
+  .wrap{ max-width:820px; margin:0 auto; padding: 22px 16px 70px; }
+  .hero{ text-align:center; padding: 14px 0 22px; }
+  .hero h1{ font-size:clamp(24px,6vw,30px); margin:0 0 8px; font-weight:800; }
+  .hero p{ color:var(--ink-soft); font-size:14.5px; max-width:56ch; margin:0 auto; line-height:1.55; }
+
+  .card{ background:var(--card); border:1px solid var(--card-edge); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .cta-row{ text-align:center; margin-top:14px; }
+  .btn{ font:inherit; font-weight:700; font-size:14.5px; color:var(--accent-ink); background:var(--accent); border:none; border-radius:10px; padding:13px 24px; cursor:pointer; min-height:46px; box-shadow: 0 4px 0 0 color-mix(in srgb, var(--accent) 65%, black); }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 0 color-mix(in srgb, var(--accent) 65%, black); }
+  .btn.secondary{ background:var(--paper-2); color:var(--ink); box-shadow:none; border:1px solid var(--card-edge); }
+  .btn.secondary:active{ transform:translateY(2px); }
+  .btn.small{ font-size:13px; padding:9px 14px; min-height:40px; }
+  .btn-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+  .intro-label{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 10px; }
+  .tchips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tchip{ font:inherit; font-size:13px; font-weight:700; border-radius:22px; padding:10px 15px; min-height:42px; cursor:pointer; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink-soft); text-align:left; }
+  .tchip.on{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+  .tchip .tp{ font-family:var(--mono); font-size:11px; opacity:.75; margin-left:6px; }
+  .intro-row{ display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:16px; }
+  .intro-row label{ font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .intro-row select{ font:inherit; font-size:14px; padding:8px 10px; border-radius:8px; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink); min-height:40px; }
+  .intro-row input[type=checkbox]{ width:20px; height:20px; accent-color:var(--accent); }
+  .intro-sum{ margin-top:14px; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
+  .intro-sum b{ color:var(--ink); }
+  .feature-list{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); }
+  .footnote{ font-size:12px; color:var(--ink-soft); line-height:1.5; margin:12px 0 0; }
+
+  .toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  .toolbar .sp{ flex:1; }
+  .variant{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
+
+  .sheet-head{ margin-bottom:14px; }
+  .sheet-head h2{ margin:0 0 4px; font-size:22px; }
+  .sheet-head .sub{ font-size:13px; color:var(--ink-soft); }
+  .print-head{ display:none; }
+  .instr{ font-size:13px; color:var(--ink-soft); margin:0 0 12px; }
+  .sec-title{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:20px 0 10px; }
+
+  .q{ background:var(--card); border:1px solid var(--card-edge); border-radius:14px; padding:16px 18px 18px; margin-bottom:12px; }
+  .q-head{ display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .q-num{ flex-shrink:0; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:-2px; }
+  .q-text{ flex:1; font-weight:700; font-size:15px; line-height:1.45; }
+  .q-tag{ font-family:var(--mono); font-size:10px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:3px 8px; border-radius:6px; white-space:nowrap; flex-shrink:0; max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+  .opts{ display:grid; gap:8px; margin-left:42px; }
+  .opt{ display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:14px; line-height:1.4; color:var(--ink); background:var(--paper-2); border:2px solid var(--card-edge); border-radius:10px; padding:11px 13px; min-height:46px; cursor:pointer; }
+  .opt .ol{ font-family:var(--mono); font-weight:800; color:var(--ink-soft); flex-shrink:0; width:18px; }
+  .opt[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent); }
+  .opt[aria-pressed="true"] .ol{ color:var(--accent); }
+  .q.checked .opt{ pointer-events:none; }
+  .opt.correct{ background:var(--good-soft) !important; border-color:var(--good) !important; color:var(--good); }
+  .opt.correct .ol{ color:var(--good) !important; }
+  .opt.wrong{ background:var(--bad-soft) !important; border-color:var(--bad) !important; color:var(--bad); }
+  .opt.wrong .ol{ color:var(--bad) !important; }
+  .q-res{ margin:10px 0 0 42px; font-size:13px; line-height:1.5; color:var(--ink-soft); }
+  .q-res b.good{ color:var(--good); } .q-res b.bad{ color:var(--bad); }
+
+  textarea.oa{ display:block; width:calc(100% - 42px); margin-left:42px; font:inherit; font-size:14.5px; line-height:1.5; padding:11px 13px; min-height:90px; border-radius:10px; border:2px solid var(--card-edge); background:var(--paper-2); color:var(--ink); resize:vertical; }
+  textarea.oa:focus{ border-color:var(--accent); outline:none; }
+  .model-btn{ margin:10px 0 0 42px; }
+  .model{ margin:10px 0 0 42px; padding:12px 14px; border-radius:10px; background:var(--good-soft); color:var(--ink); font-size:13.5px; line-height:1.55; border-left:4px solid var(--good); }
+  .model b{ color:var(--good); }
+  .print-only{ display:none; }
+
+  .summary{ text-align:center; }
+  .summary .sc{ font-family:var(--mono); font-weight:800; font-size:44px; color:var(--accent); margin:4px 0 2px; }
+  .summary .sub{ color:var(--ink-soft); font-size:13.5px; margin-bottom:10px; }
+  .summary .msg{ font-weight:700; font-size:16px; margin-bottom:14px; }
+  .breakdown{ display:flex; flex-direction:column; gap:8px; margin:16px 0; text-align:left; }
+  .breakdown-row{ display:flex; align-items:center; gap:10px; }
+  .breakdown-row .bl{ font-size:12.5px; font-weight:600; width:190px; flex-shrink:0; }
+  .breakdown-row .bt{ flex:1; height:8px; background:var(--paper-2); border-radius:5px; overflow:hidden; }
+  .breakdown-row .bf{ display:block; height:100%; background:var(--accent); border-radius:5px; }
+  .breakdown-row .bv{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); width:44px; text-align:right; flex-shrink:0; }
+  .weak{ font-size:13px; color:var(--ink-soft); margin-bottom:14px; line-height:1.5; }
+
+  .key-sheet{ display:none; }
+  @media screen{ .key-sheet.show{ display:block; } }
+  .key-sheet h2{ margin:0 0 10px; font-size:19px; }
+  .key-row{ padding:7px 0; border-top:1px solid var(--card-edge); font-size:13.5px; line-height:1.55; }
+  .key-row .kn{ display:inline-block; font-family:var(--mono); font-weight:800; color:var(--accent); min-width:28px; }
+  .key-row .ka{ font-family:var(--mono); font-weight:800; margin-right:8px; }
+  .key-row .kx{ display:block; margin-left:28px; font-size:12px; color:var(--ink-soft); }
+
+  .study summary{ cursor:pointer; font-weight:800; font-size:15px; min-height:28px; color:var(--accent); }
+  .char-list{ display:flex; flex-direction:column; gap:7px; margin:14px 0 4px; }
+  .char-row{ display:flex; gap:10px; align-items:flex-start; background:var(--paper-2); border-radius:9px; padding:10px 12px; }
+  .char-row .cn{ font-weight:800; font-size:13px; color:var(--accent); flex-shrink:0; width:128px; }
+  .char-row .cd{ font-size:13.5px; line-height:1.5; }
+  .steps{ list-style:none; margin:14px 0 4px; padding:0; counter-reset:st; display:flex; flex-direction:column; gap:8px; }
+  .steps li{ counter-increment:st; display:flex; gap:12px; align-items:flex-start; font-size:14px; line-height:1.55; }
+  .steps li::before{ content:counter(st); flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:800; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+
+  /* ================= PRINT ================= */
+  @media print{
+    @page{ size:A4; margin:11mm 14mm; }
+    html,body{ background:#fff !important; color:#000 !important; min-height:0; }
+    body{ font-family: "Segoe UI", Arial, sans-serif; font-size:10.5pt; }
+    .topbar,.toolbar,.screen-only,.intro,.summary,.btn,.q-tag,.q-res,.model-btn,.sheet-head,.model,textarea.oa{ display:none !important; }
+    .print-only{ display:block; }
+    .wrap{ max-width:none; padding:0; }
+    .print-head{ display:block; margin-bottom:4mm; }
+    .print-head h1{ font-size:15pt; margin:0 0 3mm; }
+    .print-head .ph-row{ display:flex; gap:8mm; font-size:10.5pt; margin-bottom:2mm; }
+    .print-head .ph-row span.fill{ flex:1; border-bottom:1px solid #000; height:6mm; }
+    .print-head .ph-meta{ font-size:8.5pt; color:#444; }
+    .instr{ color:#000; font-size:9.5pt; }
+    .sec-title{ color:#000; font-size:8.5pt; margin:4mm 0 2mm; border-bottom:0.5pt solid #000; padding-bottom:1mm; }
+    .q{ background:none !important; border:none !important; border-radius:0; padding:0 0 2.5mm; margin:0 0 1.5mm; break-inside:avoid; page-break-inside:avoid; }
+    .q-head{ margin-bottom:1.5mm; gap:3mm; }
+    .q-num{ background:none !important; color:#000 !important; border:1.5px solid #000; width:7mm; height:7mm; font-size:10pt; margin-top:0; }
+    .q-text{ font-size:10.5pt; }
+    .opts{ margin-left:10mm; gap:1mm; }
+    .opt{ background:none !important; border:none !important; border-radius:0; padding:0; min-height:0; color:#000 !important; font-size:10.5pt; }
+    .opt .ol{ color:#000 !important; font-size:10.5pt; }
+    .opt[aria-pressed="true"]{ background:none !important; }
+    .lines{ display:block; margin:2mm 0 0 10mm; }
+    .lines i{ display:block; height:7.5mm; border-bottom:0.6pt solid #666; }
+    .key-sheet{ display:none !important; }
+    body[data-print="key"] .test-sheet{ display:none !important; }
+    body[data-print="key"] .key-sheet{ display:block !important; }
+    .key-row{ border-top:0.5pt solid #999; font-size:10pt; break-inside:avoid; }
+    .key-row .kx{ color:#333; }
+    .key-sheet h2{ font-size:14pt; }
+  }
+</style>
+
+<div class="topbar">
+  <a class="back" href="../">&#8592; Język polski</a>
+  <div class="app-name">Katarynka</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <div class="intro" id="viewIntro">
+    <div class="hero">
+      <h1>Lektura: „Katarynka”</h1>
+      <p>Bolesław Prus, nowela. Najpierw przypomnij sobie bohaterów i wydarzenia, potem zrób test. Każdy wariant jest losowany na nowo. Rozwiązujesz na ekranie albo drukujesz.</p>
+    </div>
+    <details class="card study"><summary>Bohaterowie — kto jest kim</summary>
+      <div class="char-list">
+        <div class="char-row"><span class="cn">Pan Tomasz</span><span class="cd">Starszy warszawski mecenas (adwokat). Znawca sztuki, łagodny i pobłażliwy, ale nienawidzi katarynek. Pod koniec noweli się zmienia.</span></div>
+        <div class="char-row"><span class="cn">Niewidoma dziewczynka</span><span class="cd">Około ośmioletnia córka biednej szwaczki. Oślepła w wieku sześciu lat po gorączce. Poznaje świat dotykiem i słuchem, smutna, bo w nowym domu jest cicho.</span></div>
+        <div class="char-row"><span class="cn">Matka dziewczynki</span><span class="cd">Młodsza z dwóch sąsiadek pana Tomasza. Utrzymuje się z pracy i bardzo kocha córkę. Nie chce odbierać jej nadziei.</span></div>
+        <div class="char-row"><span class="cn">Wspólniczka matki</span><span class="cd">Starsza sąsiadka, którą dziewczynka nazywa „panią”. Robi pończochy na maszynie.</span></div>
+        <div class="char-row"><span class="cn">Kataryniarz</span><span class="cd">Ulicznik grający na popsutej katarynce. Przytupuje i gwiżdże jak lokomotywa. Dzięki niemu dziewczynka przeżywa wielką radość.</span></div>
+        <div class="char-row"><span class="cn">Stróż Paweł</span><span class="cd">Nowy stróż, który przyjechał ze wsi tydzień wcześniej. Wpuszcza kataryniarza, bo nie zna zwyczajów pana Tomasza.</span></div>
+        <div class="char-row"><span class="cn">Wierny lokaj</span><span class="cd">Służący pana Tomasza. Pilnuje porządku i myśli, że pan oszalał, gdy ten każe wpuszczać katarynki.</span></div>
+      </div>
+    </details>
+    <details class="card study"><summary>Przebieg wydarzeń — po kolei</summary>
+      <ol class="steps">
+          <li>Pan Tomasz, warszawski mecenas, spaceruje ulicą Miodową. Jest łagodny, kocha sztukę, ma galerię i urządza koncerty. Jego dziwactwem jest nienawiść do katarynek.</li>
+          <li>Pilnuje, by w domu nie grywały katarynki: zapisuje to w umowie i płaci stróżowi. Kiedyś wyzwał na pojedynek autora żartu z kataryniarzami.</li>
+          <li>Naprzeciw okien jego gabinetu wprowadzają się dwie kobiety z małą dziewczynką. Dziewczynka jest blada i smutna.</li>
+          <li>Pan Tomasz zauważa, że dziewczynka patrzy prosto w słońce, i rozumie, że jest niewidoma. Dziewczynka straciła wzrok po chorobie dwa lata wcześniej.</li>
+          <li>W nowym domu jest cicho i dziewczynka tęskni za dźwiękami, które słyszała na strychu i podwórzu starego mieszkania.</li>
+          <li>Gdy pan Tomasz czyta papiery trudnej sprawy spadkowej, na podwórzu gra popsuta katarynka. Mecenas chce zwymyślać kataryniarza.</li>
+          <li>Zatrzymuje się, bo widzi, że niewidoma dziewczynka tańczy i płacze z radości.</li>
+          <li>Każe stróżowi co dzień wpuszczać katarynki, a kataryniarzowi rzuca dziesiątkę. Lokaj uważa, że mecenas oszalał.</li>
+          <li>Pan Tomasz wyszukuje adresy okulistów, bo postanawia pomóc dziewczynce: „Powinienem był zająć się nim od dawna”.</li>
+      </ol>
+    </details>
+    <div class="card">
+      <p class="intro-label">Z których części noweli ma być test?</p>
+      <div class="tchips" id="tchips"></div>
+      <div class="intro-row">
+        <label>Pytań zamkniętych:
+          <select id="selN"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select>
+        </label>
+        <label><input type="checkbox" id="chkOpen" checked> Dołącz zadania otwarte</label>
+      </div>
+      <div class="intro-sum" id="introSum"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn small secondary" id="btnAll">Zaznacz całą nowelę</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="intro-label">Jak to działa</p>
+      <ul class="feature-list">
+        <li><b>Na tablecie:</b> klikasz odpowiedzi, a na końcu „Sprawdź test”. Za każde pytanie zamknięte 1 punkt.</li>
+        <li><b>Zadania otwarte</b> (wyjaśnij, omów) wpisujesz własnymi słowami, a potem porównujesz z wzorcową odpowiedzią i oceniasz sam.</li>
+        <li><b>Wydruk (opcja):</b> „Drukuj test” przygotowuje kartkę A4, „Drukuj klucz” — osobną kartkę z odpowiedziami dla rodzica.</li>
+      </ul>
+      <p class="footnote">Pytania sprawdzono z pełnym tekstem noweli z Wolnych Lektur (czytnik Moja Półka). Wydania szkolne mogą mieć drobne różnice w pisowni.</p>
+    </div>
+    <div class="cta-row"><button class="btn" id="btnStart">START TESTU</button></div>
+    <p class="intro-sum" id="bestHint" style="text-align:center; margin-top:16px;"></p>
+  </div>
+
+  <!-- ============ SHEET ============ -->
+  <div id="viewSheet" hidden>
+    <div class="toolbar">
+      <button class="btn small secondary" id="btnTopics">&#8592; Części</button>
+      <span class="variant" id="variantLabel"></span>
+      <span class="sp"></span>
+      <button class="btn small secondary" id="btnPrintTest">Drukuj test</button>
+      <button class="btn small secondary" id="btnPrintKey">Drukuj klucz</button>
+      <button class="btn small secondary" id="btnToggleKey">Pokaż klucz</button>
+      <button class="btn small secondary" id="btnNew">Nowy wariant</button>
+    </div>
+
+    <div class="test-sheet" id="testSheet">
+      <div class="print-head">
+        <h1>Język polski, klasa 5 — Test z lektury „Katarynka”</h1>
+        <div class="ph-row"><span>Imię i nazwisko:</span><span class="fill"></span><span>Data:</span><span class="fill" style="max-width:35mm"></span><span>Wynik:</span><span class="fill" style="max-width:25mm"></span><span id="phMax"></span></div>
+        <div class="ph-meta" id="phMeta"></div>
+      </div>
+      <div class="sheet-head">
+        <h2>Test</h2>
+        <div class="sub" id="sheetSub"></div>
+      </div>
+      <p class="instr">W każdym pytaniu zaznacz jedną poprawną odpowiedź.</p>
+      <div id="closedQs"></div>
+      <div id="openWrap" hidden>
+        <div class="sec-title">Zadania otwarte — odpowiedz własnymi słowami</div>
+        <div id="openQs"></div>
+      </div>
+      <div class="cta-row screen-only" id="checkRow"><button class="btn" id="btnCheck">Sprawdź test</button></div>
+      <div class="card summary" id="summary" hidden></div>
+    </div>
+
+    <div class="key-sheet card" id="keySheet"></div>
+  </div>
+</div>
+
+<link rel="manifest" href="../../shared/manifest.webmanifest">
+<script src="../../shared/app.js" data-subj="jezyk-polski" data-key="polski_katarynka_best_v1" data-label="„Katarynka”"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function loadJSON(k,f){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  var rng = Math.random;
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  var LESSONS = [
+    {k:'k1', l:'Pan Tomasz i jego życie', pg:'początek'},
+    {k:'k2', l:'Niechęć do katarynek', pg:'dziwactwo'},
+    {k:'k3', l:'Niewidoma dziewczynka', pg:'sąsiadki'},
+    {k:'k4', l:'Katarynka na podwórzu', pg:'zakończenie'},
+    {k:'k5', l:'Wiadomości o utworze', pg:'cała nowela'}
+  ];
+  var LABEL = {}; LESSONS.forEach(function(x){ LABEL[x.k] = x.l; });
+  var LETTERS = ['A','B','C','D'];
+
+  var POOL = [{"t":"k1","q":"Kim z zawodu był pan Tomasz?","o":["Adwokatem, czyli mecenasem","Lekarzem rodzinnym","Nauczycielem muzyki","Właścicielem sklepu"],"c":0,"e":"Najpierw był obrońcą, potem mecenasem, czyli adwokatem. Później porzucił praktykę."},{"t":"k1","q":"Którą ulicą pan Tomasz codziennie spacerował około południa?","o":["Miodową","Marszałkowską","Długą","Nowym Światem"],"c":0,"e":"Chodził ulicą Miodową z placu Krasińskich ku Senatorskiej. Nowela dzieje się w Warszawie."},{"t":"k1","q":"Jak wyglądał pan Tomasz w wieku dojrzałym?","o":["Rumiana twarz, szpakowate faworyty, siwe łagodne oczy","Długa broda, ciemne włosy i surowe spojrzenie","Szczupła twarz, wąsy zakręcone do góry i okulary","Łysa głowa, czarne faworyty i bardzo ciemne oczy"],"c":0,"e":"W młodości nosił wąsy zakręcone do góry, potem ogolił je i zapuścił faworyty."},{"t":"k1","q":"Jaki był pan Tomasz w stosunku do ludzi?","o":["Łagodny, życzliwy i pobłażliwy","Surowy i nieprzystępny","Chciwy i podejrzliwy","Hałaśliwy i kłótliwy"],"c":0,"e":"Ustępował każdemu, uśmiechał się, gdy go potrącono, i nie potępiał cudzych słabości."},{"t":"k1","q":"Co było największą pasją pana Tomasza?","o":["Sztuki piękne: obrazy, koncerty i teatr","Polowania, jazda konna i hodowla psów","Podróże do dalekich krajów i kolekcje map","Gra w karty z przyjaciółmi i pojedynki"],"c":0,"e":"Całe swoje spokojne uczucie skierował do sztuki. Miał opinię znawcy."},{"t":"k1","q":"Co pan Tomasz urządził w swoim mieszkaniu?","o":["Galerię sztuk pięknych i wieczory koncertowe","Pracownię malarską dla ubogich uczniów","Szkołę muzyczną dla dzieci","Salę gimnastyczną dla przyjaciół"],"c":0,"e":"U mecenasa odbywały się wieczory koncertowe, a gości przyciągała galeria obrazów."},{"t":"k1","q":"Jak pan Tomasz wybierał miejsca na koncertach?","o":["Daleko od estrady, żeby nie słyszeć hałasów i nie widzieć artystów","Blisko estrady, żeby dobrze widzieć każdego muzyka z bliska","Zawsze w loży, bo tam było najdroższe miejsce w sali","Przy wyjściu, żeby po koncercie szybko wrócić do domu"],"c":0,"e":"Chciał słuchać samej muzyki, bez hałasów i bez patrzenia na artystów."},{"t":"k1","q":"Co pan Tomasz mówił o utworach, które mu się podobały?","o":["„Wiecie, państwo, że jest to wcale ładne”","„To jest najlepsze dzieło na świecie”","„Nie warto na to patrzeć”","„Zapłacę każdą cenę, by to mieć”"],"c":0,"e":"Był powściągliwy: nie unosił się, tylko „smakował”."},{"t":"k1","q":"Jak pan Tomasz reagował na dzieła mierne?","o":["Nie potępiał ich: „Czekajcie, może się jeszcze wyrobi!”","Ostro je krytykował i pisał o nich w gazetach","Natychmiast wychodził z sali, gdy coś mu się nie podobało","Kupował je, żeby pomóc młodemu artyście w biedzie"],"c":0,"e":"Był pobłażliwy dla niedoskonałości ludzkiej."},{"t":"k1","q":"Co pan Tomasz odpowiadał, gdy ktoś wspominał mu o małżeństwie?","o":["Machał ręką i mówił: „Iii!…”","Zaraz przedstawiał narzeczoną","Śmiał się i opowiadał o młodości","Wpadał w gniew i wychodził"],"c":0,"e":"Po żarcie o gładkich posadzkach przestał myśleć o ślubie poważnie."},{"t":"k1","q":"Z którego pokoju pan Tomasz najczęściej obserwował sąsiadów?","o":["Z gabinetu, którego okna wychodziły na podwórze","Z salonu od strony ulicy, gdzie przyjmował gości","Z sypialni na piętrze, siedząc w ulubionym fotelu","Z balkonu w jadalni, pijąc popołudniową herbatę"],"c":0,"e":"Siedział w gabinecie od podwórza, a naprzeciw były okna nowych lokatorek."},{"t":"k1","q":"Co robił pan Tomasz w gabinecie?","o":["Czytał, pisał listy i rozmyślał z cygarem w fotelu","Malował obrazy i grał na fortepianie dla gości","Prowadził rozprawy sądowe i przesłuchiwał świadków","Uczył służbę czytać i pisać w wolnych chwilach"],"c":0,"e":"Gdy nie chciał forsować wzroku, siadał z cygarem naprzeciw okna i rozmyślał."},{"t":"k2","q":"Czym jest katarynka?","o":["Przenośnym instrumentem na korbkę, który sam gra melodie","Rodzajem fortepianu, który stał w salonach bogatych domów","Małym fletem ludowym, na którym grali pasterze","Szafą grającą na prąd, jaką znamy ze współczesnych barów"],"c":0,"e":"Katarynka to mechaniczny instrument. Kataryniarz kręci korbką i gra zapisane melodie."},{"t":"k2","q":"Kogo nazywamy kataryniarzem?","o":["Człowieka grającego na katarynce na ulicy","Muzyka z filharmonii, który grał dla bogatych gości","Producenta instrumentów, który sprzedawał je na targu","Dyrygenta orkiestry, który prowadził koncerty w mieście"],"c":0,"e":"Kataryniarz chodził po podwórzach i grał na katarynce, żeby zarobić."},{"t":"k2","q":"Jakie dziwactwo miał pan Tomasz?","o":["Nienawidził kataryniarzy i katarynek","Bał się psów i kotów","Nie znosił śpiewu ptaków","Zbierał stare zegary i bał się ciszy"],"c":0,"e":"Mimo łagodnego charakteru nie mógł wytrzymać dźwięku katarynki."},{"t":"k2","q":"Jak pan Tomasz zachowywał się na ulicy, gdy usłyszał katarynkę?","o":["Przyspieszał kroku i na parę godzin tracił humor","Zatrzymywał się i słuchał kataryniarza do samego końca","Wrzucał kataryniarzowi pieniądze i prosił o więcej","Zawracał do domu i kładł się spać aż do wieczora"],"c":0,"e":"Człowiek spokojny w jednej chwili krzyczał i wpadał w gniew."},{"t":"k2","q":"Jak pan Tomasz nazywał kataryniarzy?","o":["Rabusiami","Artystami ulicy","Nieszczęśnikami","Żebrakami"],"c":0,"e":"Uważał ich za rabusiów, bo zabierali mu spokój i dobry nastrój."},{"t":"k2","q":"Dlaczego katarynka według pana Tomasza psuje muzykę?","o":["Bo duch muzyki zamienia się w pracę maszyny","Bo jest zawsze za droga i mało kto ją kupuje","Bo gra tylko bardzo stare i znane piosenki","Bo żaden uznany muzyk nigdy jej nie lubił"],"c":0,"e":"Mówił, że w katarynce muzyka staje się funkcją machiny."},{"t":"k2","q":"Jaki złośliwy żart wymyślono, żeby dokuczyć panu Tomaszowi?","o":["Wysłano mu pod okna dwóch kataryniarzy","Ukryto mu ulubiony obraz z galerii na kilka dni","Schowano mu binokle, żeby nie mógł czytać akt","Zmieniono mu godzinę koncertu na wcześniejszą"],"c":0,"e":"Pan Tomasz zachorował z gniewu."},{"t":"k2","q":"Co pan Tomasz zrobił, gdy odkrył sprawcę żartu?","o":["Wyzwał go na pojedynek","Podał go do sądu cywilnego","Przestał się do niego odzywać","Wybaczył mu od razu"],"c":0,"e":"Trzeba było zwołać sąd honorowy, żeby nie doszło do rozlewu krwi."},{"t":"k2","q":"Jaki warunek zapisywał pan Tomasz w umowie najmu, gdy właściciel podnosił komorne?","o":["Żeby w domu nie grywały katarynki","Żeby nikt nie remontował mieszkania","Żeby nie wpuszczano obcych do bramy","Żeby w domu nie było dzieci"],"c":0,"e":"Mecenas z rezygnacją płacił podwyżkę, ale pod tym warunkiem."},{"t":"k2","q":"Jak pan Tomasz pilnował, by na podwórze nie wchodziły katarynki?","o":["Płacił stróżowi dziesięć złotych miesięcznie","Sam stał przy bramie i wypraszał każdego grajka","Wywieszał ogłoszenia z zakazem grania na podwórzu","Prosił o to policję i płacił jej co miesiąc"],"c":0,"e":"Rozmowę z każdym nowym stróżem prowadził według tego samego schematu."},{"t":"k2","q":"Ile groszy dostawał stróż za otwarcie bramy po późnym powrocie pana Tomasza?","o":["Dwadzieścia groszy","Dziesięć groszy","Pięć złotych","Dwa ruble"],"c":0,"e":"Dwadzieścia groszy za każde otwarcie bramy, a do tego pensja za pilnowanie podwórza."},{"t":"k2","q":"Jakiego człowieka pokazuje reakcja pana Tomasza na katarynkę?","o":["Spokojnego, który przy tym jednym dźwięku traci nad sobą panowanie","Stale kłótliwego i nerwowego, który krzyczy na wszystkich","Obojętnego na wszystko, co dzieje się wokół niego","Człowieka, którego muzyka i sztuka w ogóle nie obchodzą"],"c":0,"e":"Autor ironicznie pokazuje, że „łagodny” bohater ma też swoje słabości."},{"t":"k3","q":"Kto wprowadził się do mieszkania naprzeciw okien pana Tomasza?","o":["Dwie kobiety i mała dziewczynka","Młode małżeństwo z synem","Stary urzędnik z rodziną","Samotny krawiec"],"c":0,"e":"Dziewczynka miała około ośmiu lat. Kobiety utrzymywały się z pracy."},{"t":"k3","q":"Z czego żyły nowe sąsiadki pana Tomasza?","o":["Jedna szyła, a druga robiła pończochy na maszynie","Prowadziły pensjonat i wynajmowały pokoje","Sprzedawały kwiaty na targu i przy kościele","Uczyły dzieci z bogatych domów haftu i śpiewu"],"c":0,"e":"Były to ubogie kobiety. Cały dzień pracowały przy turkoczących maszynach."},{"t":"k3","q":"Jak dziewczynka zwracała się do dwóch kobiet?","o":["Młodszą nazywała mamą, a starszą „panią”","Obie nazywała ciociami, bo nie miała rodziców","Obie nazywała mamami, bo opiekowały się nią razem","Starszą nazywała babcią, a młodszą „panią”"],"c":0,"e":"Matką była młodsza, starsza była jej wspólniczką."},{"t":"k3","q":"Jaka była mała sąsiadka pana Tomasza?","o":["Blada, smutna i jakby nieruchawa","Wesoła i głośna","Zawsze bawiła się na podwórzu","Ciągle czytała książki"],"c":0,"e":"Siedziała w oknie, wiązała paski na drutach i bawiła się lalką."},{"t":"k3","q":"Co powiedziała dziewczynka, gdy dostała bukiecik od mamy?","o":["„Prawda, mamo, że tu jest smutno…”","„Chcę wyjść na podwórze, żeby się pobawić!”","„Mamo, kto mi przysłał te piękne kwiaty?”","„Zaśpiewam dla mamy piosenkę o słońcu”"],"c":0,"e":"To zdanie wywołało zdziwienie pana Tomasza, który od lat miał dobry humor."},{"t":"k3","q":"Co zobaczył pan Tomasz, gdy około czwartej spojrzał w okno naprzeciw?","o":["Dziewczynkę patrzącą prosto w słońce","Matkę dziewczynki płaczącą nad kołyską","Nową katarynkę na podwórzu","Dziewczynkę bawiącą się z kotem"],"c":0,"e":"Zrozumiał wtedy: „Ona nie widzi!”."},{"t":"k3","q":"Od jak dawna dziewczynka nie widziała?","o":["Od dwóch lat, od ciężkiej gorączki w szóstym roku życia","Od urodzenia, bo przyszła na świat bardzo słaba","Od zeszłego tygodnia, po upadku ze schodów","Od roku, od upadku z drabiny na podwórzu"],"c":0,"e":"Po gorączce długo leżała nieprzytomna. Gdy odzyskała siły, okazało się, że nie widzi."},{"t":"k3","q":"Co dziewczynka zapytała matkę po przebudzeniu po chorobie?","o":["„Mamo, czy to jest noc?”","„Mamo, gdzie jest mój kotek?”","„Mamo, kto do nas przyszedł?”","„Mamo, czy jestem głodna?”"],"c":0,"e":"Matka zrozumiała, że córka nie widzi, dopiero po drugim takim pytaniu."},{"t":"k3","q":"Co matka mówiła dziewczynce o jej wzroku?","o":["Że oczka jej zasłoniło, ale to przejdzie","Że widzi lepiej niż dawniej, tylko trochę inaczej","Że nic się nie stało i wszystko jest tak jak dawniej","Że lekarz już ją wyleczył i teraz tylko odpoczywa"],"c":0,"e":"Matka nie chciała odbierać córce nadziei i unikała prawdy."},{"t":"k3","q":"Jaki prezent dostała dziewczynka od matki i jak się z nim obchodziła?","o":["Porcelanową lalkę, którą ciągle dotykała i pieściła","Pozytywkę, której słuchała całą noc","Nową sukienkę, którą od razu włożyła","Miękkiego pluszowego misia, którego zgubiła"],"c":0,"e":"Dotykała noska, ust i oczu lalki. W nocy bawiła się nią, bo dla niej „już był dzień”."},{"t":"k3","q":"Które zmysły dziewczynka wyostrzyła po utracie wzroku?","o":["Dotyk, węch i słuch","Smak i wzrok","Tylko smak","Żadne"],"c":0,"e":"Przysłuchiwała się wszystkiemu. Z odgłosów wnioskowała na przykład, że służąca poszła po wodę."},{"t":"k3","q":"Dokąd w poprzednim domu dziewczynka lubiła chodzić na „podróże”?","o":["Do piwnicy i na strych","Do ogrodu i na dach","Na targ i do kościoła","Do sąsiadów i do sklepu"],"c":0,"e":"Piwnica była dla niej nocą, a na strychu słyszała dźwięki dnia: ptaki, psy, szelest drzew."},{"t":"k3","q":"Dlaczego przeprowadzka do domu pana Tomasza była dla dziewczynki nieszczęściem?","o":["Nie wolno jej było chodzić na strych, a na podwórzu panowała cisza","Dom był ogromny i dziewczynka bała się, że się w nim zgubi","Nowe mieszkanie było ciemne, a okna wychodziły na mur","Sąsiedzi zabraniali jej hałasować i bawić się lalką"],"c":0,"e":"Nie wpuszczano na podwórze handlarzy, druciarzy, śpiewaków ani kataryniarzy. Dziewczynka tęskniła za dźwiękami."},{"t":"k3","q":"Co czuł pan Tomasz, patrząc na smutną dziewczynkę?","o":["Współczucie: „Biedne dziecko!”","Złość, że dziecko hałasuje w oknie","Obojętność, bo uważał to za sprawę innych","Pogardę dla ubóstwa sąsiadek i ich pracy"],"c":0,"e":"Zastanawiał się, czy mógłby dla niej coś zrobić."},{"t":"k4","q":"Czym pan Tomasz był zajęty, gdy na podwórzu odezwała się katarynka?","o":["Czytał papiery zawikłanej sprawy spadkowej","Pisał długi list do przyjaciela za granicę","Przyjmował gości na koncercie w salonie","Oglądał nowy obraz kupiony w galerii"],"c":0,"e":"Chodziło o to, kiedy obywatel X rzeczywiście był chory umysłowo i zapisywał majątek."},{"t":"k4","q":"Co pan Tomasz miał ustalić w sprawie obywatela X?","o":["Kiedy X naprawdę był niepoczytalny","Gdzie ukryto jego pieniądze","Kto go otruł","Kto ma najwięcej dzieci"],"c":0,"e":"Od tego zależało, komu miały przypaść folwark i kamienica."},{"t":"k4","q":"Jaka była katarynka, która zagrała na podwórzu?","o":["Popsuta, grała fałszywie, a trąba ryczała jak zwierzę","Włoska, o miłych fletowych tonach, dobrze zbudowana","Cicha i smutna, grała tylko kołysanki","Nowa i ładnie brzmiąca, prosto od mistrza"],"c":0,"e":"Grała ordynarne walce i polki tak głośno, że drżały szyby."},{"t":"k4","q":"Jaka była pierwsza reakcja pana Tomasza na dźwięk katarynki?","o":["Wściekłość: chciał zwymyślać kataryniarza","Radość, że wreszcie ma towarzystwo na podwórzu","Zdziwienie połączone z całkowitym spokojem","Chęć natychmiastowego zapłacenia kataryniarzowi"],"c":0,"e":"Aż skoczył do okna jak tygrys, by krzyknąć: „Ty… próżniaku jakiś!…”."},{"t":"k4","q":"Co powstrzymało pana Tomasza przed wymyślaniem kataryniarzowi?","o":["Zobaczył dziewczynkę, która tańczyła i klaskała z radości","Zabrakło mu głosu ze zmęczenia po długim dniu pracy","Do gabinetu weszła pani Janowa i wszystko wyjaśniła","Kataryniarz nagle przestał grać i sam odszedł z podwórza"],"c":0,"e":"Dziewczynka się śmiała, a z zastygłych oczu płynęły jej łzy."},{"t":"k4","q":"Jak niewidoma dziewczynka zareagowała na muzykę katarynki?","o":["Tańczyła, klaskała, śmiała się i płakała ze szczęścia","Zasłoniła uszy i uciekła do drugiego pokoju","Zamknęła okno i odwróciła się do ściany","Zaczęła krzyczeć na kataryniarza, żeby odszedł"],"c":0,"e":"Dźwięki, które innym przeszkadzały, dla niej były upragnionym wrażeniem."},{"t":"k4","q":"Co robił kataryniarz, gdy zobaczył radość dziewczynki?","o":["Przytupywał obcasem i gwizdał jak lokomotywa","Zaczął grać cicho i spokojnie, by nikogo nie budzić","Odszedł, nie czekając na zapłatę od mieszkańców","Ukłonił się dziewczynce i zaśpiewał piosenkę"],"c":0,"e":"Dla dziewczynki jego gwizd był „ślicznym” występem."},{"t":"k4","q":"Kto przyprowadził do pana Tomasza stróża, by wygnać kataryniarza?","o":["Wierny lokaj","Matka dziewczynki","Pani doktorowa","Pierwszy lepszy przechodzień"],"c":0,"e":"Lokaj był oburzony, że stróż nie przestrzegał kontraktu."},{"t":"k4","q":"Dlaczego stróż Paweł wpuścił kataryniarza na podwórze?","o":["Był nowy, ze wsi, i nie znał obyczajów pana Tomasza","Chciał zrobić mecenasowi na złość i dokuczyć lokajowi","Dostał za to dobre pieniądze od kataryniarza","Nie słyszał, że ktoś gra, bo siedział w piwnicy"],"c":0,"e":"Poprzedni stróż Kazimierz siedział w areszcie po awanturze ze stójkowym."},{"t":"k4","q":"Jaki dziwny rozkaz wydał pan Tomasz stróżowi?","o":["Żeby co dzień wpuszczał katarynki na podwórze","Żeby zamknął bramę na klucz i nikogo nie wpuszczał","Żeby wygnał dziewczynkę z mieszkania na ulicę","Żeby zaprosił kataryniarza na obiad do kuchni"],"c":0,"e":"Zapłata miała być ta sama, dziesięć złotych, ale za coś odwrotnego."},{"t":"k4","q":"Co pomyślał lokaj o rozkazie pana Tomasza?","o":["Że mecenas zwariował: pokazał stróżowi palcem na czoło","Że to świetny pomysł i trzeba go wykonać od razu","Że pan żartuje i zaraz się roześmieje","Że trzeba natychmiast wezwać policję i stójkowego"],"c":0,"e":"Lokaj nie rozumiał zmiany w zachowaniu pana, który zawsze nienawidził katarynek."},{"t":"k4","q":"Co pan Tomasz zrobił z dziesiątką?","o":["Wyrzucił ją kataryniarzowi przez okno","Schował ją do portfela i wrócił do papierów","Dał ją lokajowi na zakup cygar","Oddał ją stróżowi jako zapłatę za miesiąc"],"c":0,"e":"Nagrodził w ten sposób kataryniarza, który dał radość dziewczynce."},{"t":"k4","q":"Co pan Tomasz zapisał na kartce na końcu noweli?","o":["Adresy okulistów","Plan nowego mieszkania","Listę gości na koncert","Nazwiska stróżów"],"c":0,"e":"Wyszukał w kalendarzu listę lekarzy i zapisał adresy kilku okulistów."},{"t":"k4","q":"Jakie słowa wypowiedział pan Tomasz, wychodząc z kartką z adresami?","o":["„Biedne dziecko!… Powinienem był zająć się nim od dawna…”","„Nareszcie cisza! Mogę wrócić do swoich papierów”","„Co za okropna muzyka, trzeba ją natychmiast wyłączyć!”","„Trzeba wygnać tych ludzi z naszej kamienicy!”"],"c":0,"e":"Słowa pokazują, że bohater poczuł wyrzuty sumienia i chce pomóc."},{"t":"k5","q":"Kto jest autorem „Katarynki”?","o":["Bolesław Prus","Henryk Sienkiewicz","Adam Mickiewicz","Eliza Orzeszkowa"],"c":0,"e":"Bolesław Prus to pseudonim Aleksandra Głowackiego."},{"t":"k5","q":"Jakim rodzajem utworu jest „Katarynka”?","o":["Nowelą","Powieścią historyczną","Baśnią","Balladą"],"c":0,"e":"Nowela to krótki utwór prozą z jednym głównym wątkiem i zwrotem akcji."},{"t":"k5","q":"W jakiej epoce literackiej powstała „Katarynka”?","o":["W pozytywizmie","W średniowieczu","W romantyzmie","W renesansie"],"c":0,"e":"Pozytywizm przypominał o pracy dla ogółu, empatii i pomocy słabszym."},{"t":"k5","q":"Co oznacza tytuł noweli?","o":["Instrument grający na korbkę, który odmienia życie bohaterów","Imię ukochanej pana Tomasza, którą kiedyś utracił","Nazwę ulicy w Warszawie, przy której mieszka bohater","Pseudonim kataryniarza, który grał na ulicach"],"c":0,"e":"Dla pana Tomasza to symbol uciążliwego hałasu, dla dziewczynki — radości."},{"t":"k5","q":"Jakim narratorem opowiedziano „Katarynkę”?","o":["Trzecioosobowym, który zna myśli bohaterów","Pierwszoosobowym — opowiada pan Tomasz","Pierwszoosobowym — opowiada dziewczynka","Dziecięcym, w liście do przyjaciela"],"c":0,"e":"Narrator opowiada o bohaterach z zewnątrz i zna ich uczucia."},{"t":"k5","q":"Gdzie i kiedy toczy się akcja?","o":["W Warszawie w XIX wieku","W Krakowie w średniowieczu","W Paryżu w XVIII wieku","W Gdańsku w czasach współczesnych"],"c":0,"e":"Wskazują na to nazwy ulic (Miodowa, Senatorska) i obyczaje z epoki."},{"t":"k5","q":"Jak zmienia się stosunek pana Tomasza do katarynki?","o":["Z nienawiści do gotowości, by słuchać jej dla dziecka","Z obojętności do zbierania katarynek w swojej galerii","Nie zmienia się wcale i do samego końca jej nienawidzi","Z miłości do muzyki mechanicznej do nienawiści do niej"],"c":0,"e":"Radość niewidomej dziewczynki sprawiła, że pokonał swoje uprzedzenie."},{"t":"k5","q":"Co katarynka dała niewidomej dziewczynce?","o":["Radość i dźwięki, za którymi tęskniła","Możliwość nauki gry na instrumencie","Nowe zabawki","Pieniądze na leczenie"],"c":0,"e":"Dla niej hałas był kontaktem ze światem, którego nie mogła zobaczyć."},{"t":"k5","q":"Jaka jest najważniejsza myśl „Katarynki”?","o":["Warto wczuć się w potrzeby innych i pomóc potrzebującym","Muzyka mechaniczna jest lepsza od prawdziwych koncertów","Sztuka jest ważniejsza niż ludzie i ich sprawy","Nie należy rozmawiać z sąsiadami, by nie psuć dobrych stosunków"],"c":0,"e":"Nowela uczy empatii: pan Tomasz zmienia się, gdy zobaczy cudze cierpienie."},{"t":"k5","q":"Która kolejność wydarzeń jest prawidłowa?","o":["Poznanie sąsiadek, odkrycie ślepoty, katarynka, adresy okulistów","Katarynka, odkrycie ślepoty, poznanie sąsiadek, adresy okulistów","Adresy okulistów, katarynka, poznanie sąsiadek, odkrycie ślepoty","Odkrycie ślepoty, adresy okulistów, poznanie sąsiadek, katarynka"],"c":0,"e":"Najpierw sąsiadki, potem odkrycie, że dziewczynka nie widzi, później katarynka i decyzja o pomocy."},{"t":"k5","q":"Co jest ostatnim wydarzeniem w noweli?","o":["Pan Tomasz wychodzi z adresami okulistów dla dziewczynki","Dziewczynka odzyskuje wzrok po operacji u okulisty","Pan Tomasz kupuje własną katarynkę do gabinetu","Kataryniarz wyprowadza się z miasta na wieś"],"c":0,"e":"Utwór kończy się decyzją o pomocy, a nie opisem leczenia."},{"t":"k5","q":"Który fragment pokazuje, że pan Tomasz jest wrażliwy na krzywdę?","o":["„Biedne dziecko! Powinienem był zająć się nim od dawna”","„Muzyka stanowi najsubtelniejsze ciało ducha”","„Iii!… Ja się nie ożenię, to jest zupełnie pewne”","„Czekajcie, może się jeszcze wyrobi!”"],"c":0,"e":"Dopiero w końcu noweli bohater przyznaje, że zbyt długo nie zauważał cudzego cierpienia."},{"t":"k5","q":"Kogo w noweli opisano ironicznie (żartobliwie, z lekkim przekąsem)?","o":["Pana Tomasza i jego przesadną niechęć do katarynek","Niewidomą dziewczynkę i jej wielki smutek w oknie","Matkę dziewczynki, jej ciężką pracę i ubóstwo","Kataryniarza, który grał fałszywie na podwórzu"],"c":0,"e":"Autor uśmiecha się z dziwactw bohatera, ale pokazuje też jego dobroć."},{"t":"k5","q":"Czym różni się pan Tomasz z początku noweli od pana Tomasza z końca?","o":["Na początku myśli o sobie, na końcu o cudzym nieszczęściu","Na początku jest biedny, a na końcu bardzo bogaty","Na początku jest wesoły, a na końcu smutny i samotny","Na początku jest młody, a na końcu bardzo stary i chory"],"c":0,"e":"Przemiana wewnętrzna to najważniejszy motyw noweli."}];
+  var OPEN = [{"t":"k1","q":"Opisz pana Tomasza: jak wyglądał, czym się interesował i jakie miał cechy charakteru. Podaj przykłady z noweli.","m":"Pan Tomasz to starszy mecenas z rumianą twarzą, szpakowatymi faworytami i łagodnymi oczami. Interesował się sztuką: miał galerię obrazów, urządzał koncerty. Był łagodny, życzliwy, pobłażliwy i flegmatyczny, ustępował ludziom na ulicy i nikogo nie potępiał."},{"t":"k2","q":"Wyjaśnij, dlaczego pan Tomasz nienawidził katarynek. Jak to okazywał (podaj co najmniej dwa przykłady)?","m":"Uważał, że katarynka niszczy muzykę, bo zamienia ją w pracę maszyny, a kataryniarzy nazywał rabusiami. Gdy ją słyszał, tracił humor i krzyczał. Wyzwał na pojedynek autora żartu z kataryniarzami, a stróżowi płacił, by nie wpuszczał katarynek i zapisał to w umowie najmu."},{"t":"k3","q":"Opisz życie niewidomej dziewczynki. Jak poznawała świat i dlaczego w nowym domu było jej smutno?","m":"Dziewczynka straciła wzrok po chorobie w szóstym roku życia. Poznawała świat dotykiem, słuchem i węchem, np. rozpoznawała kroki stróża i dźwięk dorożki. W starym domu chodziła do piwnicy i na strych, a w nowym było cicho, nie wolno jej było chodzić na strych i brakowało odgłosów ulicy, więc tęskniła i smutniała."},{"t":"k4","q":"Opowiedz, co się stało, gdy na podwórzu zagrała katarynka. Dlaczego pan Tomasz nie zwymyślał kataryniarza?","m":"Pan Tomasz czytał papiery trudnej sprawy i wściekł się na popsutą, głośną katarynkę. Gdy chciał krzyczeć, zobaczył, że dziewczynka tańczy, klaszcze i płacze ze szczęścia. Zrozumiał, że muzyka daje jej radość, więc zamiast kataryniarza zwymyślać, nagrodził go i kazał stróżowi wpuszczać katarynki codziennie."},{"t":"k5","q":"Jak zmienił się pan Tomasz w noweli? Co sprawiło, że zmienił zdanie o katarynkach?","m":"Na początku był przekonany, że katarynka to straszna muzyka, i unikał jej za wszelką cenę. Zobaczył jednak, jak bardzo cieszy się nią niewidoma dziewczynka. Przestał myśleć o sobie, kazał puszczać katarynki co dzień i zaczął szukać dla dziewczynki pomocy lekarskiej."},{"t":"k5","q":"Napisz plan wydarzeń „Katarynki” w sześciu punktach.","m":"1. Opis pana Tomasza i jego życia. 2. Jego niechęć do katarynek. 3. Wprowadzenie się sąsiadek z niewidomą dziewczynką. 4. Pan Tomasz odkrywa, że dziewczynka nie widzi. 5. Na podwórzu gra katarynka, dziewczynka tańczy z radości. 6. Pan Tomasz każe wpuszczać katarynki i zapisuje adresy okulistów."},{"t":"k5","q":"Uzasadnij, że „Katarynka” jest nowelą. Podaj co najmniej trzy cechy.","m":"Jest krótkim utworem prozą. Ma jeden główny wątek (przemiana pana Tomasza) i niewiele postaci. Akcja jest zwarta, ma punkt kulminacyjny (zagranie katarynki) i zwrot, czyli zmianę postawy bohatera. Jest też wyraźna myśl przewodnia."},{"t":"k5","q":"Napisz krótki list pana Tomasza do okulisty z prośbą o zbadanie dziewczynki (3–5 zdań).","m":"Np.: Szanowny Panie Doktorze, zwracam się z prośbą o zbadanie ośmioletniej dziewczynki, która od dwóch lat nie widzi po ciężkiej gorączce. Pokrywam koszty wizyty. Proszę o termin. Z poważaniem, Tomasz."}];
+
+  var COUNT = {}; LESSONS.forEach(function(x){ COUNT[x.k]=0; });
+  POOL.forEach(function(q){ COUNT[q.t]++; });
+
+  var LS_BEST = 'polski_katarynka_best_v1';
+  var LS_DRAFT = 'polski_katarynka_draft_v1';
+  var cur = { seed:0, topics:[], n:20, withOpen:true, items:[], open:[], checked:false };
+  var introSel = {}; LESSONS.forEach(function(x){ introSel[x.k]=true; });
+
+  /* ---------- build a variant ---------- */
+  function build(seed, topics, n, withOpen){
+    rng = mulberry32(seed);
+    var order = shuffle(topics);
+    var lists = {}; order.forEach(function(t){ lists[t] = shuffle(POOL.filter(function(q){ return q.t === t; })); });
+    var picked = [], seen = {};
+    var guard = 0;
+    while (picked.length < n && guard < 5000){
+      var progressed = false;
+      for (var i=0;i<order.length && picked.length<n;i++){
+        var L = lists[order[i]];
+        while (L.length){
+          var q = L.shift();
+          if (seen[q.q]) continue;
+          seen[q.q] = 1; picked.push(q); progressed = true; break;
+        }
+      }
+      if (!progressed) break;
+      guard++;
+    }
+    picked.sort(function(a,b){ return topics.indexOf(a.t) - topics.indexOf(b.t) || 0; });
+    var items = picked.map(function(q){
+      var perm = shuffle([0,1,2,3]);
+      return { t:q.t, q:q.q, o:perm.map(function(i){ return q.o[i]; }), c:perm.indexOf(q.c), e:q.e||'' };
+    });
+    var open = withOpen ? OPEN.filter(function(o){ return topics.indexOf(o.t) !== -1; }) : [];
+    return { items:items, open:open };
+  }
+
+  /* ---------- hash ---------- */
+  function parseHash(){
+    var o = {}; var h = location.hash.replace(/^#/,''); if (!h) return o;
+    h.split('&').forEach(function(kv){ var a = kv.split('='); if (a[0]) o[a[0]] = decodeURIComponent(a.slice(1).join('=')||''); });
+    return o;
+  }
+  function setHash(){
+    var all = cur.topics.length === LESSONS.length;
+    var h = '#w='+cur.seed + (all ? '' : '&t='+cur.topics.join(',')) + (cur.n!==20 ? '&n='+cur.n : '') + (cur.withOpen ? '' : '&o=0');
+    try{ history.replaceState(null,'',location.pathname+location.search+h); }catch(e){ location.hash = h; }
+  }
+  function clearHash(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; } }
+  function randomSeed(){ return Math.floor(Math.random()*900000)+100000; }
+
+  /* ---------- intro ---------- */
+  function selectedTopics(){ return LESSONS.filter(function(x){ return introSel[x.k]; }).map(function(x){ return x.k; }); }
+  function renderIntro(){
+    $('tchips').innerHTML = LESSONS.map(function(x,i){
+      return '<button type="button" class="tchip'+(introSel[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+(!!introSel[x.k])+'">'+(i+1)+'. '+esc(x.l)+'<span class="tp">'+x.pg+'</span></button>';
+    }).join('');
+    var sel = selectedTopics();
+    var avail = POOL.filter(function(q){ return introSel[q.t]; }).length;
+    var n = Math.min(parseInt($('selN').value,10), avail);
+    var open = $('chkOpen').checked ? OPEN.filter(function(o){ return introSel[o.t]; }).length : 0;
+    $('introSum').innerHTML = sel.length ? 'Test: <b>'+n+'</b> pytań zamkniętych (maks. <b>'+n+'</b> pkt)' + (open ? ' + <b>'+open+'</b> '+(open===1 ? 'zadanie otwarte' : (open%10>=2 && open%10<=4 && (open%100<12 || open%100>14)) ? 'zadania otwarte' : 'zadań otwartych') : '') : 'Zaznacz przynajmniej jedną część.';
+    $('btnStart').disabled = !sel.length; $('btnStart').style.opacity = sel.length ? '1' : '.5';
+    var best = loadJSON(LS_BEST, 0);
+    $('bestHint').textContent = best > 0 ? ('Najlepszy wynik testu z całej noweli (20 pytań): '+best+'/20') : '';
+  }
+  $('tchips').addEventListener('click', function(e){
+    var b = e.target.closest('.tchip'); if (!b) return;
+    var k = b.getAttribute('data-k'); introSel[k] = !introSel[k]; renderIntro();
+  });
+  $('btnAll').addEventListener('click', function(){ LESSONS.forEach(function(x){ introSel[x.k]=true; }); renderIntro(); });
+  $('selN').addEventListener('change', renderIntro);
+  $('chkOpen').addEventListener('change', renderIntro);
+  $('btnStart').addEventListener('click', function(){ openSheet(randomSeed(), selectedTopics(), parseInt($('selN').value,10), $('chkOpen').checked, true); });
+  function showIntro(){ $('viewIntro').hidden = false; $('viewSheet').hidden = true; window.scrollTo(0,0); renderIntro(); }
+
+  /* ---------- sheet ---------- */
+  function openSheet(seed, topics, n, withOpen, fresh){
+    cur.seed = seed; cur.topics = LESSONS.map(function(x){return x.k;}).filter(function(k){ return topics.indexOf(k)!==-1; });
+    cur.n = n; cur.withOpen = withOpen; cur.checked = false;
+    var b = build(seed, cur.topics, n, withOpen);
+    cur.items = b.items; cur.open = b.open;
+    setHash();
+    $('viewIntro').hidden = true; $('viewSheet').hidden = false;
+    renderSheet();
+    if (fresh) saveDraft(); else restoreDraft();
+    window.scrollTo(0,0);
+  }
+  function qHTML(it, i){
+    var h = '<section class="q" data-i="'+i+'"><div class="q-head"><span class="q-num">'+(i+1)+'</span><span class="q-text">'+esc(it.q)+'</span><span class="q-tag">'+esc(LABEL[it.t])+'</span></div><div class="opts">';
+    h += it.o.map(function(txt,k){ return '<button type="button" class="opt" data-k="'+k+'" aria-pressed="false"><span class="ol">'+LETTERS[k]+')</span><span class="ot">'+esc(txt)+'</span></button>'; }).join('');
+    h += '</div><div class="q-res screen-only"></div></section>';
+    return h;
+  }
+  function oHTML(o, i){
+    var num = cur.items.length + i + 1;
+    return '<section class="q open" data-o="'+i+'"><div class="q-head"><span class="q-num">'+num+'</span><span class="q-text">'+esc(o.q)+'</span><span class="q-tag">'+esc(LABEL[o.t])+'</span></div>'+
+      '<textarea class="oa screen-only" data-o="'+i+'" rows="3" placeholder="Wpisz odpowiedź własnymi słowami…"></textarea>'+
+      '<div class="lines print-only"><i></i><i></i><i></i><i></i></div>'+
+      '<button type="button" class="btn small secondary model-btn screen-only" data-model="'+i+'">Pokaż wzorcową odpowiedź</button>'+
+      '<div class="model screen-only" data-model-box="'+i+'" hidden><b>Wzorcowa odpowiedź:</b> '+esc(o.m)+'</div></section>';
+  }
+  function renderSheet(){
+    $('closedQs').innerHTML = cur.items.map(qHTML).join('');
+    $('openQs').innerHTML = cur.open.map(oHTML).join('');
+    $('openWrap').hidden = !cur.open.length;
+    $('variantLabel').textContent = 'Wariant nr ' + cur.seed;
+    $('sheetSub').textContent = cur.items.length + ' pytań zamkniętych' + (cur.open.length ? ' + ' + cur.open.length + ' zad. otwarte' : '') + ' · wariant ' + cur.seed;
+    $('phMax').textContent = '/ ' + cur.items.length + ' pkt';
+    $('phMeta').textContent = 'Wariant ' + cur.seed + (cur.topics.length === LESSONS.length ? '' : ' · części: ' + cur.topics.map(function(k){ return LABEL[k]; }).join(', '));
+    $('summary').hidden = true; $('summary').innerHTML = '';
+    $('checkRow').hidden = false;
+    $('keySheet').innerHTML = keyHTML();
+    $('keySheet').classList.remove('show'); $('btnToggleKey').textContent = 'Pokaż klucz';
+  }
+  function keyHTML(){
+    var h = '<h2>Klucz odpowiedzi — wariant '+cur.seed+' ('+cur.items.length+' pkt)</h2>';
+    cur.items.forEach(function(it,i){
+      h += '<div class="key-row"><span class="kn">'+(i+1)+'.</span><span class="ka">'+LETTERS[it.c]+'</span>'+esc(it.o[it.c]) + (it.e ? '<span class="kx">'+esc(it.e)+'</span>' : '') + '</div>';
+    });
+    cur.open.forEach(function(o,i){
+      h += '<div class="key-row"><span class="kn">'+(cur.items.length+i+1)+'.</span><b>Zadanie otwarte.</b> '+esc(o.m)+'</div>';
+    });
+    return h;
+  }
+
+  /* ---------- answers: read / draft ---------- */
+  function readAnswers(){
+    var a = { c:[], o:[] };
+    cur.items.forEach(function(it,i){
+      var el = $('closedQs').querySelector('.q[data-i="'+i+'"] .opt[aria-pressed="true"]');
+      a.c.push(el ? parseInt(el.getAttribute('data-k'),10) : -1);
+    });
+    cur.open.forEach(function(o,i){ var t = $('openQs').querySelector('textarea[data-o="'+i+'"]'); a.o.push(t ? t.value : ''); });
+    return a;
+  }
+  function anyAnswered(){ var a = readAnswers(); return a.c.some(function(v){return v>=0;}) || a.o.some(function(v){return v.trim()!=='';}); }
+  function saveDraft(){ saveJSON(LS_DRAFT, { seed:cur.seed, topics:cur.topics, n:cur.n, o:cur.withOpen, answers:readAnswers(), checked:cur.checked }); }
+  function restoreDraft(){
+    var d = loadJSON(LS_DRAFT, null);
+    if (!d || d.seed !== cur.seed || (d.topics||[]).join(',') !== cur.topics.join(',') || d.n !== cur.n || d.o !== cur.withOpen){ saveDraft(); return; }
+    var a = d.answers || {c:[],o:[]};
+    cur.items.forEach(function(it,i){
+      var k = a.c[i];
+      if (k >= 0){ var el = $('closedQs').querySelector('.q[data-i="'+i+'"] .opt[data-k="'+k+'"]'); if (el) el.setAttribute('aria-pressed','true'); }
+    });
+    cur.open.forEach(function(o,i){ var t = $('openQs').querySelector('textarea[data-o="'+i+'"]'); if (t && a.o[i]) t.value = a.o[i]; });
+    if (d.checked) checkTest(true);
+  }
+
+  $('closedQs').addEventListener('click', function(e){
+    var b = e.target.closest('.opt'); if (!b || cur.checked) return;
+    var q = b.closest('.q'); var all = q.querySelectorAll('.opt');
+    for (var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', all[i]===b ? 'true' : 'false');
+    saveDraft();
+  });
+  $('openQs').addEventListener('input', function(){ saveDraft(); });
+  $('openQs').addEventListener('click', function(e){
+    var b = e.target.closest('.model-btn'); if (!b) return;
+    var box = $('openQs').querySelector('[data-model-box="'+b.getAttribute('data-model')+'"]');
+    var show = box.hidden; box.hidden = !show; b.textContent = show ? 'Ukryj wzorcową odpowiedź' : 'Pokaż wzorcową odpowiedź';
+  });
+
+  /* ---------- check ---------- */
+  function checkTest(silent){
+    var a = readAnswers(), got = 0, byTopic = {};
+    cur.items.forEach(function(it,i){
+      var ok = a.c[i] === it.c;
+      if (!silent && window.Nauka) Nauka.answered({type:'mcq', q:it.q, o:it.o, c:it.c, e:it.e||''}, ok);
+      if (ok) got++;
+      if (!byTopic[it.t]) byTopic[it.t] = {c:0,t:0};
+      byTopic[it.t].t++; if (ok) byTopic[it.t].c++;
+      var qEl = $('closedQs').querySelector('.q[data-i="'+i+'"]');
+      qEl.classList.add('checked');
+      var opts = qEl.querySelectorAll('.opt');
+      for (var k=0;k<opts.length;k++){
+        opts[k].disabled = true;
+        if (k === it.c) opts[k].classList.add('correct');
+        else if (k === a.c[i]) opts[k].classList.add('wrong');
+      }
+      var res = qEl.querySelector('.q-res');
+      res.innerHTML = (ok ? '<b class="good">✓ Dobrze.</b> ' : '<b class="bad">✗ ' + (a.c[i] < 0 ? 'Brak odpowiedzi.' : 'Błędnie.') + '</b> Poprawna odpowiedź: ' + esc(LETTERS[it.c]+') '+it.o[it.c]) + '. ') + esc(it.e);
+    });
+    var tas = $('openQs').querySelectorAll('textarea'); for (var t=0;t<tas.length;t++) tas[t].disabled = true;
+    var boxes = $('openQs').querySelectorAll('.model'); for (var m=0;m<boxes.length;m++) boxes[m].hidden = false;
+    var mb = $('openQs').querySelectorAll('.model-btn'); for (var n=0;n<mb.length;n++) mb[n].hidden = true;
+    cur.checked = true; $('checkRow').hidden = true;
+    renderSummary(got, cur.items.length, byTopic);
+    if (!silent){
+      if (window.Nauka) Nauka.attempt({score:got, max:cur.items.length});
+      if (cur.topics.length === LESSONS.length && cur.n === 20){ var best = loadJSON(LS_BEST, 0); if (got > best) saveJSON(LS_BEST, got); }
+      saveDraft();
+      $('summary').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    return { got:got, total:cur.items.length, byTopic:byTopic };
+  }
+  function renderSummary(got, total, byTopic){
+    var pct = total ? Math.round(got/total*100) : 0;
+    var msg = pct >= 90 ? 'Świetnie! Jesteś gotowy na sprawdzian 🏆' : pct >= 75 ? 'Bardzo dobrze — powtórz jeszcze błędy.' : pct >= 50 ? 'Nieźle, ale warto jeszcze raz przeczytać nowelę.' : 'Wróć do tych części i przećwicz je osobno.';
+    var weak = Object.keys(byTopic).filter(function(k){ return byTopic[k].c/byTopic[k].t < 0.7; }).map(function(k){ return LABEL[k]; });
+    var h = '<div class="sub">Twój wynik (pytania zamknięte)</div><div class="sc">'+got+'/'+total+'</div><div class="sub">'+pct+'%</div><div class="msg">'+msg+'</div>';
+    if (weak.length) h += '<div class="weak"><b>Do powtórki:</b> '+esc(weak.join(', '))+'</div>';
+    if (cur.open.length) h += '<div class="weak">Zadania otwarte porównaj z wzorcowymi odpowiedziami powyżej i oceń samodzielnie.</div>';
+    h += '<div class="breakdown">'+LESSONS.filter(function(x){ return byTopic[x.k]; }).map(function(x){
+      var d = byTopic[x.k], pc = d.t ? Math.round(d.c/d.t*100) : 0;
+      return '<div class="breakdown-row"><span class="bl">'+esc(x.l)+'</span><span class="bt"><span class="bf" style="width:'+pc+'%"></span></span><span class="bv">'+d.c+'/'+d.t+'</span></div>';
+    }).join('')+'</div>';
+    h += '<div class="btn-row"><button class="btn" id="btnAgainNew">Nowy wariant</button><button class="btn secondary" id="btnAgainSame">Ten sam wariant od nowa</button><button class="btn secondary" id="btnPrintAfter">Drukuj test</button></div>';
+    var el = $('summary'); el.innerHTML = h; el.hidden = false;
+    $('btnAgainNew').addEventListener('click', newVariant);
+    $('btnAgainSame').addEventListener('click', function(){ saveJSON(LS_DRAFT, null); openSheet(cur.seed, cur.topics, cur.n, cur.withOpen, true); });
+    $('btnPrintAfter').addEventListener('click', function(){ doPrint('test'); });
+  }
+  $('btnCheck').addEventListener('click', function(){ checkTest(false); });
+
+  /* ---------- toolbar / print ---------- */
+  function newVariant(){
+    if (!cur.checked && anyAnswered() && !window.confirm('Rozpocząć nowy wariant? Wpisane odpowiedzi zostaną utracone.')) return;
+    openSheet(randomSeed(), cur.topics, cur.n, cur.withOpen, true);
+  }
+  $('btnNew').addEventListener('click', newVariant);
+  $('btnTopics').addEventListener('click', function(){
+    if (!cur.checked && anyAnswered() && !window.confirm('Wrócić do wyboru części? Wpisane odpowiedzi zostaną utracone.')) return;
+    saveJSON(LS_DRAFT, null); clearHash(); showIntro();
+  });
+  $('btnToggleKey').addEventListener('click', function(){
+    var k = $('keySheet'), on = !k.classList.contains('show');
+    k.classList.toggle('show', on); $('btnToggleKey').textContent = on ? 'Ukryj klucz' : 'Pokaż klucz';
+  });
+  function doPrint(mode){ document.body.setAttribute('data-print', mode); setTimeout(function(){ window.print(); }, 60); }
+  window.addEventListener('afterprint', function(){ document.body.removeAttribute('data-print'); });
+  $('btnPrintTest').addEventListener('click', function(){ doPrint('test'); });
+  $('btnPrintKey').addEventListener('click', function(){ doPrint('key'); });
+
+  /* ---------- boot ---------- */
+  window.__HT = { build:build, POOL:POOL, OPEN:OPEN, getCur:function(){ return cur; }, check:checkTest };
+  (function boot(){
+    var o = parseHash(), seed = parseInt(o.w,10);
+    var tp = (o.t ? o.t.split(',') : LESSONS.map(function(x){return x.k;})).filter(function(k){ return LABEL[k]; });
+    if (!tp.length) tp = LESSONS.map(function(x){return x.k;});
+    LESSONS.forEach(function(x){ introSel[x.k] = tp.indexOf(x.k) !== -1; });
+    var n = [10,20,30].indexOf(parseInt(o.n,10)) !== -1 ? parseInt(o.n,10) : 20;
+    $('selN').value = String(n); $('chkOpen').checked = o.o !== '0';
+    if (seed > 0 && seed < 2147483647) openSheet(seed, tp, n, o.o !== '0', false);
+    else showIntro();
+  })();
+})();
+</script>
